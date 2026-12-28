@@ -555,6 +555,69 @@
 
     .chip:hover { transform: translateY(-3px); border-color: var(--gold); color: var(--gold-light); }
 
+    /* ---------- Languages & Hobbies (interactive) ---------- */
+    .lang-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; list-style: none; }
+    .lang-card { border: 1px solid var(--line-soft); background: var(--black-soft); padding: 1.3rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .lang-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .lang-native { font-size: 1.65rem; color: var(--gold-light); line-height: 1.25; }
+    .lang-name { font-size: 1.1rem; color: var(--text); }
+    .lang-level { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+
+    .hobbies-title { margin-top: 2.6rem; }
+    .hobby-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .hobby-card { position: relative; text-align: left; font: inherit; color: inherit; background: linear-gradient(160deg, var(--black-soft), rgba(201, 162, 39, 0.06)); border: 1px solid var(--line-soft); padding: 1.5rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+    .hobby-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .hobby-card:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+    .hobby-card.active { border-color: var(--gold); background: linear-gradient(160deg, rgba(201, 162, 39, 0.15), var(--black-soft)); }
+    .hobby-icon { font-size: 1.9rem; line-height: 1.15; color: var(--gold-light); }
+    .hobby-name { font-size: 1.25rem; font-style: italic; color: var(--text); }
+    .hobby-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .hobby-summary { color: var(--gold); font-size: 0.82rem; letter-spacing: 0.04em; min-height: 1.2em; }
+    .hobby-arrow { position: absolute; top: 1rem; right: 1.1rem; color: var(--gold); transition: transform 0.25s ease; }
+    .hobby-card.active .hobby-arrow { transform: rotate(90deg); }
+
+    .hobby-panels { margin-top: 1.4rem; }
+    .hobby-panel { border: 1px solid var(--line); background: var(--black-soft); padding: clamp(1.3rem, 4vw, 2rem); animation: panelIn 0.35s ease both; }
+    .hobby-panel[hidden] { display: none; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .hobby-cat-label { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 1.3rem 0 0.7rem; }
+    .hobby-panel .audio-player { margin-top: 1.2rem; }
+
+    .coding-list, .game-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .coding-badge { border: 1px solid var(--line); color: var(--gold-light); padding: 0.5rem 1rem; font-size: 1rem; background: rgba(201, 162, 39, 0.07); }
+    .game-card { display: flex; align-items: center; gap: 1rem; border: 1px solid var(--line-soft); background: rgba(242, 237, 227, 0.03); padding: 0.9rem 1.1rem; transition: border-color 0.25s ease, transform 0.25s ease; }
+    .game-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .game-icon { flex-shrink: 0; width: 54px; height: 54px; display: grid; place-items: center; border: 1px solid var(--gold); color: var(--gold-light); font-style: italic; font-size: 0.92rem; background: rgba(201, 162, 39, 0.08); }
+    .game-name { display: block; color: var(--text); font-size: 1.08rem; }
+    .game-meta { display: block; color: var(--faint); font-size: 0.85rem; }
+
+    .pref-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+    .pref-chip { font: inherit; font-size: 0.95rem; background: none; color: var(--muted); border: 1px solid var(--line-soft); border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
+    .pref-chip:hover { color: var(--gold-light); border-color: var(--gold); }
+    .pref-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #111111; }
+    .pref-chip:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+    .pref-other { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 1rem; max-width: 360px; }
+    .pref-other[hidden] { display: none; }
+    .pref-other label { color: var(--muted); font-size: 0.9rem; }
+    .pref-other input { background: var(--black); border: 1px solid var(--line-soft); color: var(--text); padding: 0.65rem 0.9rem; font: inherit; }
+    .pref-other input:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 1px; }
+    .pref-saved { margin-top: 1rem; color: var(--gold-light); font-style: italic; }
+    .pref-saved[hidden] { display: none; }
+    .pref-actions { margin-top: 1.3rem; }
+    .pref-saved-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pref-saved-badges:not(:empty) { margin-top: 1.2rem; }
+    .pref-saved-badge { border: 1px solid var(--gold); background: rgba(201, 162, 39, 0.12); color: var(--gold-light); padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.95rem; }
+    .pref-empty { margin-top: 1.2rem; color: var(--faint); font-style: italic; }
+    .pref-empty[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+      .lang-grid, .hobby-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .lang-grid { grid-template-columns: 1fr 1fr; }
+      .hobby-grid { grid-template-columns: 1fr; }
+    }
+
     /* ---------- Currently learning card ---------- */
     .learning-card {
       border: 1px solid var(--line);
@@ -759,6 +822,15 @@
 
     .nav-btn.active { color: var(--gold-light); }
     .nav-btn.active::after { transform: scaleX(1); }
+
+    /* Customize panel: saare look toggles ek jagah (header ke andar, sticky) */
+    #customizeToggle[aria-expanded="true"] { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .font-btn[aria-pressed="true"] { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .customize-panel { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line); background: var(--black-soft); }
+    .customize-panel[hidden] { display: none; }
+    .customize-inner { display: flex; flex-wrap: wrap; gap: 1rem 2.2rem; padding-block: 1rem 1.3rem; }
+    .customize-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+    .customize-label { width: 100%; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
 
     .photo-open-btn { font: inherit; cursor: zoom-in; }
     .photo-open-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
@@ -1138,17 +1210,8 @@
     body.zen-mode section.block::before,
     body.zen-mode .marquee, body.zen-mode .giant-name, body.zen-mode .side-dots { display: none !important; }
 
-    /* Easter egg sparkles */
-    .sparkle {
-      position: fixed; width: 8px; height: 8px; z-index: 90; pointer-events: none;
-      background: var(--gold-light); transform: rotate(45deg);
-      animation: sparklePop 0.95s ease-out forwards;
-    }
-    @keyframes sparklePop { to { transform: translateY(-52px) rotate(180deg) scale(0); opacity: 0; } }
-
     @media (prefers-reduced-motion: reduce) {
       .section-head::after { transform: scaleX(1); }
-      .sparkle { display: none; }
     }
 
     @media print {
@@ -1249,6 +1312,54 @@
 
     .certificate-slot img { width: 90px; height: auto; border: 1px solid var(--line); display: block; }
 
+    /* ---------- Certificates gallery (Coursera PDFs + thumbnails) ---------- */
+    /* Horizontal carousel: desktop 3, tablet 2, mobile 1 certificate ek saath */
+    .cert-carousel { display: flex; align-items: center; gap: 0.8rem; }
+    .cert-viewport { overflow: hidden; flex: 1; min-width: 0; }
+    .cert-track { display: flex; gap: 1.2rem; list-style: none; transition: transform 0.5s ease; will-change: transform; }
+    .cert-track .cert-card { flex: 0 0 calc((100% - 2.4rem) / 3); }
+    .cert-nav {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; padding: 0;
+      background: var(--black-soft); border: 1px solid var(--gold); color: var(--gold-light);
+      font-family: var(--serif); font-size: 1.5rem; line-height: 1; cursor: pointer;
+      display: grid; place-items: center; transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+    }
+    .cert-nav:hover:not(:disabled) { background: var(--gold); color: var(--black); }
+    .cert-nav:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+    .cert-nav:disabled { opacity: 0.35; cursor: default; }
+    .cert-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .cert-position { color: var(--muted); font-size: 0.9rem; letter-spacing: 0.08em; }
+    .cert-dots { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .cert-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--gold); background: transparent; padding: 0; cursor: pointer; }
+    .cert-dot.active { background: var(--gold); }
+    .cert-dot:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 900px) { .cert-track .cert-card { flex-basis: calc((100% - 1.2rem) / 2); } }
+
+    .cert-card { border: 1px solid var(--line-soft); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); background: var(--black-soft); display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .cert-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .cert-thumb { display: block; cursor: zoom-in; }
+    .cert-thumb img { width: 100%; aspect-ratio: 1000 / 773; object-fit: cover; display: block; border-bottom: 1px solid var(--line-soft); }
+    .cert-thumb:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+    .cert-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+    .cert-title { display: block; font-size: 1.08rem; color: var(--text); line-height: 1.35; }
+    .cert-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .cert-issuer { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.65rem; }
+    .cert-type, .cert-date { color: var(--faint); font-size: 0.85rem; }
+    .cert-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.6rem; }
+    .cert-actions a { text-decoration: none; display: inline-block; }
+
+    @media (max-width: 640px) {
+      .cert-track .cert-card { flex-basis: 100%; }
+      .cert-nav { width: 40px; height: 40px; }
+    }
+
+    @media print {
+      .cert-card { break-inside: avoid; }
+      .cert-actions, .cert-nav, .cert-controls { display: none !important; }
+      .cert-track { transform: none !important; flex-wrap: wrap; }
+      .cert-track .cert-card { flex-basis: calc((100% - 2.4rem) / 3); }
+    }
+
     .guest-list { list-style: none; display: grid; gap: 1rem; max-width: 640px; margin-top: 2rem; }
     .guest-list li { border-left: 2px solid var(--gold); padding: 0.4rem 0 0.4rem 1rem; }
     .guest-name { color: var(--gold-light); }
@@ -1286,21 +1397,6 @@
 
     .learning-card { outline: 1px dashed var(--line); animation: marching 1.2s linear infinite; }
     @keyframes marching { from { outline-offset: -6px; } to { outline-offset: -16px; } }
-
-    .menu-overlay .menu-box { background: transparent; border: none; box-shadow: none; max-width: 620px; padding: 2.5rem 1rem; }
-    .menu-nav { display: grid; }
-    .menu-link {
-      display: flex; align-items: baseline; gap: 1rem; width: 100%; text-align: left;
-      background: none; border: none; border-bottom: 1px solid var(--line-soft);
-      color: var(--text); font-family: var(--serif); font-style: italic;
-      font-size: clamp(1.6rem, 5vw, 2.3rem); padding: 0.65rem 0.2rem; cursor: pointer;
-      transition: color 0.2s ease, padding-left 0.2s ease;
-    }
-    .menu-link:hover, .menu-link:focus-visible { color: var(--gold-light); padding-left: 0.7rem; }
-    .menu-num { font-size: 0.8rem; font-style: normal; color: var(--gold); letter-spacing: 0.15em; }
-    .menu-overlay:not([hidden]) .menu-link { animation: menuItem 0.5s ease both; animation-delay: calc(var(--i) * 60ms); }
-    @keyframes menuItem { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    .menu-overlay .overlay-close { font-size: 2.2rem; }
 
     .gallery-section { width: 100%; max-width: none; padding-left: max(1.5rem, calc((100vw - var(--max-width)) / 2)); padding-right: 0; }
 
@@ -1362,7 +1458,7 @@
     body.zen-mode .orb { display: none !important; }
 
     @media print {
-      .sidebar-profile, .menu-overlay, .orb, .intro-video { display: none !important; }
+      .sidebar-profile, .orb, .intro-video { display: none !important; }
       body.sidebar-mode header, body.sidebar-mode main, body.sidebar-mode footer { margin-left: 0; }
     }
     /* ---------- Responsive: sabhi devices ---------- */
@@ -1438,7 +1534,6 @@
 
     @media (max-height: 500px) and (orientation: landscape) {
       .hero { padding-block: 2rem 1.5rem; }
-      .menu-link { font-size: 1.35rem; padding: 0.45rem 0.2rem; }
       .sidebar-profile { padding-top: 3.5rem; }
     }
 
@@ -1461,6 +1556,204 @@
       .gallery-section { width: auto; max-width: none; padding-left: 0; }
       .section-head { position: static !important; }
     }
+    /* ---------- Extra UI round 4 ---------- */
+    .particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    .trail-dot {
+      position: fixed; width: 5px; height: 5px; border-radius: 50%; z-index: 79; pointer-events: none;
+      background: var(--gold-light); animation: trailFade 0.6s ease-out forwards;
+    }
+    @keyframes trailFade { to { transform: translateY(12px) scale(0); opacity: 0; } }
+
+    body.pattern-dots { background-image: radial-gradient(circle, rgba(201, 162, 39, 0.12) 1px, transparent 1.5px); background-size: 26px 26px; }
+    body.pattern-grid { background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 44px 44px; }
+    body.pattern-lines { background-image: repeating-linear-gradient(0deg, transparent 0 22px, var(--line-soft) 22px 23px); }
+    body.zen-mode { background-image: none !important; }
+
+    .tour-card {
+      position: fixed; left: 50%; bottom: 5.8rem; transform: translateX(-50%); z-index: 48;
+      width: min(92vw, 440px); background: var(--black-soft); border: 1px solid var(--gold);
+      box-shadow: 0 0 0 5px var(--black), 0 0 0 6px rgba(201, 162, 39, 0.35), 0 24px 60px rgba(0, 0, 0, 0.5);
+      padding: 1.3rem;
+    }
+    .tour-card[hidden] { display: none; }
+    .tour-title { color: var(--gold-light); font-style: italic; font-size: 1.35rem; }
+    .tour-text { color: var(--muted); margin-top: 0.5rem; }
+    .tour-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 1.1rem; flex-wrap: wrap; }
+    .tour-count { color: var(--faint); font-size: 0.85rem; letter-spacing: 0.1em; }
+    .tour-btns { display: flex; gap: 0.5rem; }
+    @media (max-width: 900px) { .tour-card { bottom: 4.4rem; } }
+
+    .playground { margin-top: 1.6rem; border-top: 1px solid var(--line-soft); padding-top: 1.4rem; max-width: 640px; }
+    .code-input, .code-output {
+      width: 100%; background: #050505; color: #e8e2d2; border: 1px solid var(--line-soft);
+      font-family: "Courier New", Courier, monospace; font-size: 0.98rem; padding: 0.8rem 0.9rem;
+    }
+    .code-input:focus { border-color: var(--gold); outline: 1px solid var(--gold); }
+    .code-output { white-space: pre-wrap; min-height: 3em; margin-top: 0.8rem; }
+    .playground-row { margin-top: 0.8rem; }
+
+    .snake-wrap { margin-top: 1.8rem; max-width: 340px; }
+    .snake-wrap[hidden] { display: none; }
+    .snake-head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.7rem; }
+    #snakeStatus { color: var(--muted); font-style: italic; }
+    #snakeCanvas { width: 100%; max-width: 320px; aspect-ratio: 1; display: block; border: 1px solid var(--gold); background: #050505; touch-action: none; }
+    #snakeCanvas:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+    .snake-controls { display: none; gap: 0.5rem; flex-wrap: wrap; justify-content: center; max-width: 320px; margin-top: 0.6rem; }
+    .snake-controls button {
+      min-width: 64px; min-height: 44px; background: var(--black-soft); border: 1px solid var(--line);
+      color: var(--gold-light); border-radius: 999px; font-family: var(--serif); cursor: pointer; padding: 0.5rem 0.8rem;
+    }
+    @media (pointer: coarse) { .snake-controls { display: flex; } }
+
+    /* ---------- Games area (Achievements: snake + 5 games, default hidden) ---------- */
+    .games-area { margin-top: 2rem; }
+    .games-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .game-panel { margin-top: 1.4rem; max-width: 420px; }
+    .game-panel[hidden] { display: none; }
+    .game-head-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.7rem; flex-wrap: wrap; }
+    .game-status { color: var(--muted); font-style: italic; }
+    .game-score { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.06em; margin-top: 0.7rem; }
+    .game-hint { color: var(--faint); font-size: 0.85rem; font-style: italic; margin-top: 0.6rem; }
+    .game-canvas { width: 100%; max-width: 320px; display: block; border: 1px solid var(--gold); background: #050505; touch-action: none; }
+    .game-canvas:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
+    .game-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
+    .game-controls button { min-width: 64px; min-height: 44px; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); border-radius: 999px; font-family: var(--serif); cursor: pointer; padding: 0.5rem 0.8rem; }
+
+    .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 360px; }
+    .memory-card { aspect-ratio: 1; font-size: 1.5rem; line-height: 1; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); cursor: pointer; font-family: var(--serif); }
+    .memory-card .face { visibility: hidden; }
+    .memory-card.flipped .face { visibility: visible; }
+    .memory-card.matched { border-color: var(--gold); background: rgba(201, 162, 39, 0.14); cursor: default; }
+    .memory-card:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+    @media (max-width: 640px) { .memory-grid { grid-template-columns: repeat(3, 1fr); max-width: 320px; } }
+
+    .ttt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; max-width: 330px; }
+    .ttt-cell { aspect-ratio: 1; font-size: 2rem; font-style: italic; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); cursor: pointer; font-family: var(--serif); }
+    .ttt-cell:disabled { cursor: default; color: var(--gold); }
+    .ttt-cell:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+    .g2048-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 360px; outline-offset: 3px; }
+    .g2048-grid:focus-visible { outline: 1px solid var(--gold); }
+    .g2048-tile { aspect-ratio: 1; display: grid; place-items: center; font-size: 1.25rem; background: var(--black-soft); border: 1px solid var(--line-soft); color: var(--muted); font-family: var(--serif); }
+    .g2048-tile.t2 { background: rgba(201, 162, 39, 0.28); color: var(--text); }
+    .g2048-tile.t4 { background: rgba(201, 162, 39, 0.45); color: var(--text); }
+    .g2048-tile.t8 { background: rgba(201, 162, 39, 0.62); color: #111111; }
+    .g2048-tile.t16, .g2048-tile.t32, .g2048-tile.t64 { background: var(--gold); color: #111111; }
+    .g2048-tile.t128, .g2048-tile.t256, .g2048-tile.t512, .g2048-tile.t1024, .g2048-tile.t2048 { background: var(--gold-light); color: #111111; font-weight: bold; }
+    .g2048-controls { display: grid; grid-template-columns: repeat(3, 64px); gap: 0.5rem; margin-top: 0.7rem; }
+    .g2048-controls button { min-height: 44px; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); border-radius: 999px; font-family: var(--serif); cursor: pointer; font-size: 1.05rem; }
+    .g2048-controls .ctrl-up { grid-row: 1; grid-column: 2; }
+    .g2048-controls .ctrl-left { grid-row: 2; grid-column: 1; }
+    .g2048-controls .ctrl-down { grid-row: 2; grid-column: 2; }
+    .g2048-controls .ctrl-right { grid-row: 2; grid-column: 3; }
+
+    .signature-pad { width: 100%; height: 160px; border: 1px dashed var(--line); background: var(--black-soft); touch-action: none; cursor: crosshair; display: block; }
+    .guest-sign { display: block; margin-top: 0.6rem; max-width: 230px; border: 1px solid var(--line-soft); }
+    .guest-reactions { display: flex; gap: 0.5rem; margin-top: 0.55rem; flex-wrap: wrap; }
+    .guest-reactions button {
+      background: none; border: 1px solid var(--line-soft); border-radius: 999px; color: var(--muted);
+      padding: 0.25rem 0.7rem; cursor: pointer; font-family: var(--serif);
+    }
+    .guest-reactions button:hover { border-color: var(--gold); color: var(--gold-light); }
+
+    .ba-slider { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.9rem; color: var(--muted); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .ba-slider input[type="range"] { flex: 1; accent-color: var(--gold); }
+
+    .color-picker { width: 38px; height: 38px; border: 1px solid var(--line); background: none; padding: 2px; cursor: pointer; border-radius: 50%; flex-shrink: 0; }
+    .visitor-time { color: var(--faint); font-size: 0.85rem; }
+
+    html.snap-mode { scroll-snap-type: y proximity; }
+    html.snap-mode section.block, html.snap-mode .hero, html.snap-mode .bento-section, html.snap-mode .gallery-section { scroll-snap-align: start; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .trail-dot { display: none; }
+    }
+
+    @media print {
+      .particle-canvas, .tour-card, .snake-wrap, .games-area, .playground, .ba-slider, .color-picker { display: none !important; }
+      body[class*="pattern-"] { background-image: none !important; }
+    }
+    /* ---------- Extra UI round 5 ---------- */
+    html.theme-fading *, html.theme-fading *::before, html.theme-fading *::after {
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease, fill 0.35s ease, stroke 0.35s ease !important;
+    }
+
+    .name:hover .hero-letter {
+      animation: glitchJitter 0.28s steps(2, end) infinite;
+      filter: drop-shadow(2px 0 rgba(255, 60, 60, 0.55)) drop-shadow(-2px 0 rgba(60, 180, 255, 0.55));
+    }
+    @keyframes glitchJitter {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-2px, 1px); }
+      50% { transform: translate(2px, -1px); }
+      75% { transform: translate(-1px, -1px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    #cursorLabel {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold-light); opacity: 0; transition: opacity 0.2s ease; pointer-events: none;
+    }
+    .cursor-ring.show-label { background: rgba(10, 10, 10, 0.6); }
+    .cursor-ring.show-label #cursorLabel { opacity: 1; }
+
+    .marquee, .giant-name, .bento-tile { transform: skewX(var(--skew, 0deg)); }
+
+    .bookmark-btn {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; line-height: 1;
+      background: none; border: 1px solid var(--line-soft); color: var(--muted);
+      font-size: 1rem; cursor: pointer;
+    }
+    .bookmark-btn[aria-pressed="true"] { color: var(--gold-light); border-color: var(--gold); background: rgba(201, 162, 39, 0.12); }
+    .bookmark-btn:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+    .bookmark-count { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
+
+    .head-action-btn {
+      background: none; border: 1px solid var(--line-soft); color: var(--muted); border-radius: 999px;
+      padding: 0.3rem 0.7rem; font-family: var(--serif); font-size: 0.78rem; cursor: pointer;
+      white-space: nowrap; opacity: 0.55; flex-shrink: 0;
+    }
+    .head-action-btn:hover, .head-action-btn:focus-visible { opacity: 1; border-color: var(--gold); color: var(--gold-light); }
+    .section-head:hover .head-action-btn { opacity: 1; }
+    @media (hover: none) { .head-action-btn { opacity: 0.85; } }
+
+    @media screen {
+      body.density-compact section.block { padding-block: 1.7rem; }
+      body.density-compact .hero { padding-block: 2.2rem; }
+      body.density-compact .bento-section { padding-block: 1.7rem; }
+      body.density-compact .bento-tile { padding: 1rem; }
+      body.density-compact .project { padding-block: 0.85rem; }
+      body.density-compact .section-head { margin-bottom: 1.3rem; }
+    }
+
+    body.font-sans, body.font-sans * { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important; }
+    body.font-mono, body.font-mono * { font-family: "Courier New", Courier, monospace !important; }
+
+    @media (max-width: 640px) {
+      .roadmap { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.6rem; }
+      .roadmap-item { flex: 0 0 72%; scroll-snap-align: start; }
+    }
+
+    .audio-player { margin-top: 1rem; }
+    .audio-player[hidden] { display: none; }
+    .audio-title { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .audio-player audio { width: 100%; height: 40px; display: block; }
+
+    .bento-grid.drag-enabled .bento-tile { cursor: grab; }
+    .bento-tile.dragging { opacity: 0.35; border-color: var(--gold); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .name:hover .hero-letter { filter: none; }
+    }
+
+    @media print {
+      .bookmark-btn, .bookmark-count, .head-action-btn, .audio-player { display: none !important; }
+      body.printing-section section.block { display: none !important; }
+      body.printing-section section.block.print-target { display: block !important; }
+      body.printing-section .bento-section, body.printing-section .gallery-section, body.printing-section .hero { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1480,18 +1773,43 @@
         <li><button class="nav-btn" data-scroll-to="skills" type="button">Skills<kbd>S</kbd></button></li>
         <li><button class="nav-btn" data-scroll-to="education" type="button">Education<kbd>E</kbd></button></li>
         <li class="nav-controls">
+          <button class="font-btn" id="customizeToggle" type="button" aria-expanded="false" aria-controls="customizePanel" aria-label="Open customize panel" title="Customize look and feel">&#9881; Customize</button>
+          <span class="conn-pill" id="connectionPill" hidden>Offline</span>
+          <span class="bookmark-count" id="bookmarkCount" title="Bookmarked projects">&#9734; 0</span>
+        </li>
+      </ul>
+    </div>
+    <div class="customize-panel" id="customizePanel" hidden role="region" aria-label="Customize appearance">
+      <div class="wrap customize-inner">
+        <div class="customize-group">
+          <span class="customize-label">Accent color</span>
           <button class="swatch swatch-gold active" type="button" data-accent-value="gold" aria-pressed="true" aria-label="Gold accent theme" title="Gold accent"></button>
           <button class="swatch swatch-silver" type="button" data-accent-value="silver" aria-pressed="false" aria-label="Silver accent theme" title="Silver accent"></button>
           <button class="swatch swatch-blue" type="button" data-accent-value="blue" aria-pressed="false" aria-label="Blue accent theme" title="Blue accent"></button>
+          <input type="color" id="accentPicker" class="color-picker" value="#c9a227" aria-label="Choose custom accent color" title="Custom accent color">
+        </div>
+        <div class="customize-group">
+          <span class="customize-label">Text size</span>
           <button class="font-btn" id="fontDecrease" type="button" aria-label="Decrease font size">A-</button>
           <button class="font-btn" id="fontIncrease" type="button" aria-label="Increase font size">A+</button>
+          <button class="font-btn" id="fontPairToggle" type="button">Fonts: Serif</button>
+        </div>
+        <div class="customize-group">
+          <span class="customize-label">Theme &amp; layout</span>
           <button class="font-btn" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to light paper theme" title="Light paper theme">Paper</button>
           <button class="font-btn" id="zenToggle" type="button" aria-pressed="false" aria-label="Toggle focus zen mode" title="Focus mode: decorations hide">Zen</button>
-          <button class="font-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-label="Open fullscreen menu">Menu</button>
           <button class="font-btn" id="sidebarToggle" type="button" aria-pressed="false" aria-label="Toggle sidebar layout" title="Sidebar layout on/off karo">Sidebar</button>
-          <span class="conn-pill" id="connectionPill" hidden>Offline</span>
-        </li>
-      </ul>
+          <button class="font-btn" id="patternToggle" type="button">Pattern: Off</button>
+          <button class="font-btn" id="densityToggle" type="button" aria-pressed="false">Compact screen</button>
+          <button class="font-btn" id="snapToggle" type="button" aria-pressed="false">Snap scroll</button>
+        </div>
+        <div class="customize-group">
+          <span class="customize-label">Accessibility &amp; language</span>
+          <button class="font-btn" id="readableToggle" type="button" aria-pressed="false">Readable font</button>
+          <button class="font-btn" id="contrastToggle" type="button" aria-pressed="false">High contrast</button>
+          <button class="font-btn" id="langToggle" type="button" aria-pressed="false" aria-label="Switch UI language to Hindi">हिंदी</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -1546,6 +1864,7 @@
   <main>
     <!-- 1. Introduction / About -->
     <div class="hero" id="top">
+      <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
       <span class="orb orb-1" aria-hidden="true"></span><span class="orb orb-2" aria-hidden="true"></span><span class="orb orb-3" aria-hidden="true"></span>
       <div class="wrap reveal">
         <p class="eyebrow">Portfolio</p>
@@ -1581,6 +1900,7 @@
           <button class="btn btn-outline" id="copyBioBtn" type="button">Copy bio</button>
           <button class="btn btn-outline" id="shareBtn" type="button">Share</button>
           <button class="btn btn-outline" id="listenBtn" type="button" aria-pressed="false">Listen intro</button>
+          <button class="btn btn-outline" id="shareCardBtn" type="button">Share card (PNG)</button>
         </div>
 
         <div class="stats-row" id="statsRow">
@@ -1666,6 +1986,7 @@
             <span class="project-name">burger_plus</span>
             <span class="tag">Web design</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-1" aria-label="Show details of burger_plus">+</button>
+            <button class="bookmark-btn" type="button" data-project="burger_plus" aria-pressed="false" aria-label="Bookmark burger_plus">&#9734;</button>
           </div>
           <div class="project-detail" id="project-detail-1" hidden>
             <p><span class="detail-label">Type:</span> Web design</p>
@@ -1678,6 +1999,7 @@
             <span class="project-name">vistora</span>
             <span class="tag">Coding programs</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-2" aria-label="Show details of vistora">+</button>
+            <button class="bookmark-btn" type="button" data-project="vistora" aria-pressed="false" aria-label="Bookmark vistora">&#9734;</button>
           </div>
           <div class="project-detail" id="project-detail-2" hidden>
             <p><span class="detail-label">Type:</span> Coding programs</p>
@@ -1690,6 +2012,7 @@
             <span class="project-name">AgriSmart</span>
             <span class="tag">Team project</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-3" aria-label="Show details of AgriSmart">+</button>
+            <button class="bookmark-btn" type="button" data-project="AgriSmart" aria-pressed="false" aria-label="Bookmark AgriSmart">&#9734;</button>
           </div>
           <div class="project-detail" id="project-detail-3" hidden>
             <p><span class="detail-label">Type:</span> Team project</p>
@@ -1808,6 +2131,88 @@
       <ul class="simple-list">
         <li><span>Coming soon</span></li>
       </ul>
+      <div class="games-area">
+        <p class="section-intro">Games &mdash; koi ek game chuno, khelo, dobara dabane par band ho jayegi.</p>
+        <div class="games-tabs" role="group" aria-label="Choose a game">
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="snake" aria-pressed="false">Snake</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="memory" aria-pressed="false">Memory Match</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="tictactoe" aria-pressed="false">Tic-Tac-Toe</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="flappy" aria-pressed="false">Flappy Bird</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="g2048" aria-pressed="false">2048</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="breakout" aria-pressed="false">Breakout</button>
+        </div>
+
+        <div class="game-panel" id="game-snake" hidden>
+          <div class="snake-wrap">
+            <div class="snake-head-row">
+              <p id="snakeStatus">Press Start to play</p>
+              <button class="btn btn-outline btn-small" id="snakeStartBtn" type="button">Start game</button>
+            </div>
+            <canvas id="snakeCanvas" width="320" height="320" tabindex="0" aria-label="Snake game board. Use arrow keys or on-screen buttons to move."></canvas>
+            <div class="snake-controls" aria-label="Snake controls">
+              <button type="button" data-dir="up">Up</button>
+              <button type="button" data-dir="left">Left</button>
+              <button type="button" data-dir="down">Down</button>
+              <button type="button" data-dir="right">Right</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-panel" id="game-memory" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="memoryStatus">Press Start to play</p>
+            <button class="btn btn-gold btn-small" id="memoryStartBtn" type="button">Start / Restart</button>
+          </div>
+          <div class="memory-grid" id="memoryGrid" aria-label="Memory cards"></div>
+          <p class="game-hint">Cards palat kar matching jode banao &mdash; kam moves me jeeto.</p>
+        </div>
+
+        <div class="game-panel" id="game-tictactoe" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="tttStatus">Press Start to play</p>
+            <button class="btn btn-gold btn-small" id="tttRestartBtn" type="button">Start / Restart</button>
+          </div>
+          <div class="ttt-grid" id="tttGrid" aria-label="Tic-Tac-Toe board"></div>
+          <p class="game-score" id="tttScore">You 0 &middot; Draws 0 &middot; Computer 0</p>
+          <p class="game-hint">Tum X ho, computer O. Har round me starter badlega.</p>
+        </div>
+
+        <div class="game-panel" id="game-flappy" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="flappyStatus">Press Start to play</p>
+            <button class="btn btn-outline btn-small" id="flappyStartBtn" type="button">Start game</button>
+          </div>
+          <canvas class="game-canvas" id="flappyCanvas" width="320" height="400" tabindex="0" aria-label="Flappy Bird game. Press Space, Arrow Up, tap the canvas or the Flap button to flap."></canvas>
+          <div class="game-controls">
+            <button type="button" id="flappyFlapBtn">Flap</button>
+          </div>
+          <p class="game-hint">Space / Arrow Up / canvas par tap = flap. Pipes se bacho.</p>
+        </div>
+
+        <div class="game-panel" id="game-g2048" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="g2048Status">Press New game to play</p>
+            <button class="btn btn-gold btn-small" id="g2048StartBtn" type="button">New game</button>
+          </div>
+          <div class="g2048-grid" id="g2048Grid" tabindex="0" aria-label="2048 board. Use arrow keys or WASD to move tiles."></div>
+          <div class="g2048-controls" aria-label="2048 controls">
+            <button type="button" class="ctrl-up" data-dir="up" aria-label="Move up">&#8593;</button>
+            <button type="button" class="ctrl-left" data-dir="left" aria-label="Move left">&#8592;</button>
+            <button type="button" class="ctrl-down" data-dir="down" aria-label="Move down">&#8595;</button>
+            <button type="button" class="ctrl-right" data-dir="right" aria-label="Move right">&#8594;</button>
+          </div>
+          <p class="game-hint">Board par focus karke Arrow keys / WASD bhi chalega. Same number tiles jod kar 2048 banao.</p>
+        </div>
+
+        <div class="game-panel" id="game-breakout" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="breakoutStatus">Press Start to play</p>
+            <button class="btn btn-outline btn-small" id="breakoutStartBtn" type="button">Start game</button>
+          </div>
+          <canvas class="game-canvas" id="breakoutCanvas" width="320" height="400" tabindex="0" aria-label="Breakout game. Move mouse, touch or left and right arrow keys. Press Space or click to launch the ball."></canvas>
+          <p class="game-hint">Mouse / touch / Left-Right keys se paddle ghumao. Ball launch: Space ya click.</p>
+        </div>
+      </div>
     </section>
 
     <!-- 7. Certifications -->
@@ -1816,10 +2221,131 @@
         <span class="section-num">06</span>
         <h2 id="certifications-title">Certifications</h2>
       </div>
-      <ul class="simple-list">
-        <li><span>Coming soon</span></li>
-        <li class="certificate-slot" hidden><img src="website%20photo/certificate.png" alt="Certificate of Utkarsh"><span>Certificate</span></li>
+      <p class="section-intro">14 certificates from Google and IBM, completed through Coursera. Arrows, dots ya swipe se browse karo &mdash; thumbnail click par bada preview khulta hai, View certificate se original PDF.</p>
+      <div class="cert-carousel">
+        <button class="cert-nav" id="certPrev" type="button" aria-label="Previous certificates">&#8249;</button>
+        <div class="cert-viewport">
+      <ul class="cert-track" id="certTrack">
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-ai-essentials.pdf" target="_blank" rel="noopener" aria-label="View Google AI Essentials certificate PDF"><img loading="lazy" src="certificates/thumbs/google-ai-essentials.jpg" alt="Google AI Essentials certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Google AI Essentials</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Specialization &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-ai-essentials.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-prompting-essentials.pdf" target="_blank" rel="noopener" aria-label="View Google Prompting Essentials certificate PDF"><img loading="lazy" src="certificates/thumbs/google-prompting-essentials.jpg" alt="Google Prompting Essentials certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Google Prompting Essentials</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Specialization &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-prompting-essentials.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-design-prompts-for-everyday-work-tasks.pdf" target="_blank" rel="noopener" aria-label="View Design Prompts for Everyday Work Tasks certificate PDF"><img loading="lazy" src="certificates/thumbs/google-design-prompts-for-everyday-work-tasks.jpg" alt="Design Prompts for Everyday Work Tasks certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Design Prompts for Everyday Work Tasks</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-design-prompts-for-everyday-work-tasks.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-discover-the-art-of-prompting.pdf" target="_blank" rel="noopener" aria-label="View Discover the Art of Prompting certificate PDF"><img loading="lazy" src="certificates/thumbs/google-discover-the-art-of-prompting.jpg" alt="Discover the Art of Prompting certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Discover the Art of Prompting</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-discover-the-art-of-prompting.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-introduction-to-ai.pdf" target="_blank" rel="noopener" aria-label="View Introduction to AI certificate PDF"><img loading="lazy" src="certificates/thumbs/google-introduction-to-ai.jpg" alt="Introduction to AI certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Introduction to AI</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-introduction-to-ai.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-maximize-productivity-with-ai-tools.pdf" target="_blank" rel="noopener" aria-label="View Maximize Productivity with AI Tools certificate PDF"><img loading="lazy" src="certificates/thumbs/google-maximize-productivity-with-ai-tools.jpg" alt="Maximize Productivity with AI Tools certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Maximize Productivity with AI Tools</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-maximize-productivity-with-ai-tools.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-speed-up-data-analysis-and-presentation-building.pdf" target="_blank" rel="noopener" aria-label="View Speed Up Data Analysis and Presentation Building certificate PDF"><img loading="lazy" src="certificates/thumbs/google-speed-up-data-analysis-and-presentation-building.jpg" alt="Speed Up Data Analysis and Presentation Building certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Speed Up Data Analysis and Presentation Building</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-speed-up-data-analysis-and-presentation-building.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-start-writing-prompts-like-a-pro.pdf" target="_blank" rel="noopener" aria-label="View Start Writing Prompts like a Pro certificate PDF"><img loading="lazy" src="certificates/thumbs/google-start-writing-prompts-like-a-pro.jpg" alt="Start Writing Prompts like a Pro certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Start Writing Prompts like a Pro</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-start-writing-prompts-like-a-pro.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-stay-ahead-of-the-ai-curve.pdf" target="_blank" rel="noopener" aria-label="View Stay Ahead of the AI Curve certificate PDF"><img loading="lazy" src="certificates/thumbs/google-stay-ahead-of-the-ai-curve.jpg" alt="Stay Ahead of the AI Curve certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Stay Ahead of the AI Curve</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-stay-ahead-of-the-ai-curve.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-use-ai-as-a-creative-or-expert-partner.pdf" target="_blank" rel="noopener" aria-label="View Use AI as a Creative or Expert Partner certificate PDF"><img loading="lazy" src="certificates/thumbs/google-use-ai-as-a-creative-or-expert-partner.jpg" alt="Use AI as a Creative or Expert Partner certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Use AI as a Creative or Expert Partner</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-as-a-creative-or-expert-partner.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/google-use-ai-responsibly.pdf" target="_blank" rel="noopener" aria-label="View Use AI Responsibly certificate PDF"><img loading="lazy" src="certificates/thumbs/google-use-ai-responsibly.jpg" alt="Use AI Responsibly certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Use AI Responsibly</span>
+            <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-responsibly.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/ibm-data-visualization-with-python.pdf" target="_blank" rel="noopener" aria-label="View Data Visualization with Python certificate PDF"><img loading="lazy" src="certificates/thumbs/ibm-data-visualization-with-python.jpg" alt="Data Visualization with Python certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Data Visualization with Python</span>
+            <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">17 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-data-visualization-with-python.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/ibm-getting-started-with-git-and-github.pdf" target="_blank" rel="noopener" aria-label="View Getting Started with Git and GitHub certificate PDF"><img loading="lazy" src="certificates/thumbs/ibm-getting-started-with-git-and-github.jpg" alt="Getting Started with Git and GitHub certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Getting Started with Git and GitHub</span>
+            <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">20 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-getting-started-with-git-and-github.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
+        <li class="cert-card">
+          <a class="cert-thumb" href="certificates/ibm-introduction-to-html-css-and-javascript.pdf" target="_blank" rel="noopener" aria-label="View Introduction to HTML, CSS, and JavaScript certificate PDF"><img loading="lazy" src="certificates/thumbs/ibm-introduction-to-html-css-and-javascript.jpg" alt="Introduction to HTML, CSS, and JavaScript certificate"></a>
+          <div class="cert-body">
+            <span class="cert-title">Introduction to HTML, CSS, &amp; JavaScript</span>
+            <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">12 Aug 2026</span></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-introduction-to-html-css-and-javascript.pdf" target="_blank" rel="noopener">View certificate</a></span>
+          </div>
+        </li>
       </ul>
+        </div>
+        <button class="cert-nav" id="certNext" type="button" aria-label="Next certificates">&#8250;</button>
+      </div>
+      <div class="cert-controls">
+        <span class="cert-position" id="certPosition" aria-live="polite">1&ndash;3 of 14</span>
+        <div class="cert-dots" id="certDots" role="group" aria-label="Certificate pages"></div>
+      </div>
     </section>
 
     <!-- 8. Languages & Interests -->
@@ -1828,22 +2354,123 @@
         <span class="section-num">07</span>
         <h2 id="languages-title">Languages &amp; Hobbies</h2>
       </div>
-      <div class="two-col">
-        <div class="panel">
-          <h3>Languages</h3>
-          <ul>
-            <li>Hindi (Fluent)</li>
-            <li>English (Fluent)</li>
+      <h3>Languages</h3>
+      <ul class="lang-grid">
+        <li class="lang-card">
+          <span class="lang-native">हिन्दी</span>
+          <span class="lang-name">Hindi</span>
+          <span class="lang-level">Fluent</span>
+        </li>
+        <li class="lang-card">
+          <span class="lang-native">English</span>
+          <span class="lang-name">English</span>
+          <span class="lang-level">Fluent</span>
+        </li>
+        <li class="lang-card">
+          <span class="lang-native">ਪੰਜਾਬੀ</span>
+          <span class="lang-name">Punjabi</span>
+        </li>
+        <li class="lang-card">
+          <span class="lang-native">ગુજરાતી</span>
+          <span class="lang-name">Gujarati</span>
+        </li>
+      </ul>
+
+      <h3 class="hobbies-title">Hobbies</h3>
+      <div class="hobby-grid">
+        <button class="hobby-card" type="button" data-hobby="coding" aria-expanded="false" aria-controls="hobby-panel-coding">
+          <span class="hobby-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="hobby-name">Coding</span>
+          <span class="hobby-desc">Programming languages I am learning and building projects with.</span>
+          <span class="hobby-summary" id="codingSummary"></span>
+          <span class="hobby-arrow" aria-hidden="true">&#8594;</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="gaming" aria-expanded="false" aria-controls="hobby-panel-gaming">
+          <span class="hobby-icon" aria-hidden="true">&#9876;</span>
+          <span class="hobby-name">Gaming</span>
+          <span class="hobby-desc">PC and mobile games I enjoy playing.</span>
+          <span class="hobby-summary">Valorant &middot; GTA V &middot; BGMI &middot; COD</span>
+          <span class="hobby-arrow" aria-hidden="true">&#8594;</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="music" aria-expanded="false" aria-controls="hobby-panel-music">
+          <span class="hobby-icon" aria-hidden="true">&#9835;</span>
+          <span class="hobby-name">Music</span>
+          <span class="hobby-desc">Music genres I enjoy listening to.</span>
+          <span class="hobby-summary" id="musicSummary"></span>
+          <span class="hobby-arrow" aria-hidden="true">&#8594;</span>
+        </button>
+        <button class="hobby-card" type="button" data-hobby="sports" aria-expanded="false" aria-controls="hobby-panel-sports">
+          <span class="hobby-icon" aria-hidden="true">&#9917;</span>
+          <span class="hobby-name">Sports</span>
+          <span class="hobby-desc">Sports I enjoy playing or watching.</span>
+          <span class="hobby-summary" id="sportsSummary"></span>
+          <span class="hobby-arrow" aria-hidden="true">&#8594;</span>
+        </button>
+      </div>
+
+      <div class="hobby-panels">
+        <div class="hobby-panel" id="hobby-panel-coding" hidden>
+          <h3>Programming languages I know</h3>
+          <ul class="coding-list" id="codingList"></ul>
+          <p class="game-hint">Note: Ye list neeche JavaScript ke <strong>PROGRAMMING_LANGUAGES</strong> config se banti hai &mdash; usme add/edit/remove karke save karo, badges khud update ho jayenge.</p>
+        </div>
+
+        <div class="hobby-panel" id="hobby-panel-gaming" hidden>
+          <h3>Games I have played</h3>
+          <p class="hobby-cat-label">PC / Laptop Games</p>
+          <ul class="game-list">
+            <li class="game-card">
+              <span class="game-icon" aria-hidden="true">VAL</span>
+              <span><span class="game-name">Valorant</span><span class="game-meta">PC / Laptop &middot; Tactical FPS</span></span>
+            </li>
+            <li class="game-card">
+              <span class="game-icon" aria-hidden="true">GTA</span>
+              <span><span class="game-name">GTA V</span><span class="game-meta">PC / Laptop &middot; Open-world action-adventure</span></span>
+            </li>
+          </ul>
+          <p class="hobby-cat-label">Mobile Games</p>
+          <ul class="game-list">
+            <li class="game-card">
+              <span class="game-icon" aria-hidden="true">BGMI</span>
+              <span><span class="game-name">BGMI</span><span class="game-meta">Mobile &middot; Battle royale</span></span>
+            </li>
+            <li class="game-card">
+              <span class="game-icon" aria-hidden="true">COD</span>
+              <span><span class="game-name">Call of Duty (COD)</span><span class="game-meta">Mobile &middot; FPS</span></span>
+            </li>
           </ul>
         </div>
-        <div class="panel">
-          <h3>Hobbies</h3>
-          <ul class="chip-list">
-            <li class="chip">Coding</li>
-            <li class="chip">Gaming</li>
-            <li class="chip">Music</li>
-            <li class="chip">Sports</li>
-          </ul>
+
+        <div class="hobby-panel" id="hobby-panel-music" hidden>
+          <h3>What type of music do you like listening to?</h3>
+          <div class="pref-chips" id="musicGenres" role="group" aria-label="Music genres"></div>
+          <div class="pref-other" id="musicOtherWrap" hidden>
+            <label for="musicOtherInput">Your genre</label>
+            <input id="musicOtherInput" type="text" placeholder="Type your genre..." autocomplete="off">
+          </div>
+          <div class="pref-actions">
+            <button class="btn btn-gold btn-small" id="musicSaveBtn" type="button">Save preferences</button>
+          </div>
+          <div class="pref-saved-badges" id="musicSaved" aria-label="Your saved music preferences"></div>
+          <p class="pref-empty" id="musicEmpty">Abhi tak koi music preference save nahi hui. Apni pasand chuno aur &ldquo;Save preferences&rdquo; dabao.</p>
+          <div class="audio-player" id="audioPlayerWrap" hidden>
+            <p class="audio-title">Music</p>
+            <audio id="introAudio" controls preload="metadata" src="website%20photo/music.mp3"></audio>
+          </div>
+        </div>
+
+        <div class="hobby-panel" id="hobby-panel-sports" hidden>
+          <h3>Which sports do you like?</h3>
+          <div class="pref-chips" id="sportsOptions" role="group" aria-label="Sports"></div>
+          <div class="pref-other" id="sportsOtherWrap" hidden>
+            <label for="sportsOtherInput">Your sport</label>
+            <input id="sportsOtherInput" type="text" placeholder="Type your sport..." autocomplete="off">
+          </div>
+          <div class="pref-actions">
+            <button class="btn btn-gold btn-small" id="sportsSaveBtn" type="button">Save preferences</button>
+          </div>
+          <div class="pref-saved-badges" id="sportsSaved" aria-label="Your saved sports preferences"></div>
+          <p class="pref-empty" id="sportsEmpty">Abhi tak koi sport save nahi hua. Apni pasand chuno aur &ldquo;Save preferences&rdquo; dabao.</p>
         </div>
       </div>
     </section>
@@ -1867,6 +2494,17 @@
           <div class="terminal-head"><span class="terminal-dot dot-red"></span><span class="terminal-dot dot-yellow"></span><span class="terminal-dot dot-green"></span><span class="terminal-title">utkarsh@surat: ~/learning</span></div>
           <div class="terminal-body"><span class="terminal-prompt">$</span> <span id="terminalText">Python &middot; C/C++ &middot; JavaScript &middot; Java</span><span class="terminal-caret"></span></div>
         </div>
+        <div class="playground">
+          <div class="form-row">
+            <label for="codeInput">Try JavaScript &mdash; likho aur Run dabao</label>
+            <textarea id="codeInput" class="code-input" rows="4" spellcheck="false">console.log("Hello from Utkarsh!");
+console.log(2 + 3);</textarea>
+          </div>
+          <div class="playground-row">
+            <button class="btn btn-gold btn-small" id="runCodeBtn" type="button">Run</button>
+          </div>
+          <pre id="codeOutput" class="code-output" aria-live="polite">Output will appear here.</pre>
+        </div>
       </div>
     </section>
 
@@ -1877,7 +2515,8 @@
         <h2 id="contact-title">Contact</h2>
       </div>
       <p class="section-intro">Send a message using the form below.</p>
-      <form id="contactForm" class="contact-form" novalidate>
+      <!-- Formspree backend: YOUR_FORM_ID ko apni Formspree form ID se badlo (https://formspree.io/f/xxxx) -->
+      <form id="contactForm" class="contact-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
         <div class="form-row">
           <label for="contactName">Your name</label>
           <input id="contactName" name="name" type="text" placeholder="Your name" required autocomplete="name">
@@ -1889,10 +2528,11 @@
         <div class="form-row">
           <label for="contactMessage">Message</label>
           <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message..." required></textarea>
+          <button class="btn btn-outline btn-small mic-btn" id="micContact" type="button" aria-pressed="false">Mic likhwao</button>
         </div>
         <button class="btn btn-gold" type="submit">Send message</button>
         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">Note: This form currently works only in the browser (demo) &mdash; messages are not sent yet.</p>
+        <p class="form-note">Note: This form sends via Formspree &mdash; add your form ID (YOUR_FORM_ID) to start receiving messages.</p>
         <button class="btn btn-outline" id="vcardBtn" type="button">Download contact card (.vcf)</button>
       </form>
     </section>
@@ -1912,6 +2552,12 @@
         <div class="form-row">
           <label for="guestMessage">Message</label>
           <textarea id="guestMessage" rows="3" placeholder="Write a short message..." required></textarea>
+          <button class="btn btn-outline btn-small mic-btn" id="micGuest" type="button" aria-pressed="false">Mic likhwao</button>
+        </div>
+        <div class="form-row">
+          <label for="signaturePad">Signature (optional)</label>
+          <canvas id="signaturePad" class="signature-pad" width="640" height="160" aria-label="Signature drawing area"></canvas>
+          <button class="btn btn-outline btn-small" id="clearSignature" type="button">Clear signature</button>
         </div>
         <button class="btn btn-gold" type="submit">Sign guestbook</button>
       </form>
@@ -1930,14 +2576,13 @@
     </div>
     <div class="wrap footer-inner">
       <p>&copy; Utkarsh &middot; Surat</p>
+      <p class="visitor-time">Your time: <span id="visitorTime">--:--</span></p>
       <p class="shortcut-hint">
         <kbd>P</kbd>Projects <kbd>S</kbd>Skills <kbd>E</kbd>Education <kbd>T</kbd>Top <kbd>Ctrl+K</kbd>Search
       </p>
       <button class="btn btn-outline btn-small" id="helpBtn" type="button" aria-haspopup="dialog">? Keyboard shortcuts</button>
-      <button class="btn btn-outline btn-small" id="readableToggle" type="button" aria-pressed="false">Readable font</button>
-      <button class="btn btn-outline btn-small" id="contrastToggle" type="button" aria-pressed="false">High contrast</button>
-      <button class="btn btn-outline btn-small" id="langToggle" type="button" aria-pressed="false" aria-label="Switch UI language to Hindi">हिंदी</button>
       <button class="btn btn-outline btn-small" id="voiceBtn" type="button" aria-pressed="false">Voice navigate</button>
+      <button class="btn btn-outline btn-small" id="tourBtn" type="button">Take a tour</button>
     </div>
     <div class="giant-name" aria-hidden="true">Utkarsh</div>
   </footer>
@@ -1948,6 +2593,11 @@
     <figure class="overlay-box photo-box">
       <button class="overlay-close" type="button" data-close-overlay aria-label="Close photo">&times;</button>
       <img src="website%20photo/utkarsh.jpg" alt="Profile photo of Utkarsh">
+      <div class="ba-slider">
+        <label for="photoBW">B/W</label>
+        <input type="range" id="photoBW" min="0" max="100" value="0" aria-label="Black and white photo filter slider">
+        <span aria-hidden="true">Color</span>
+      </div>
       <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo" hidden>&#8249;</button>
       <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo" hidden>&#8250;</button>
       <figcaption>Utkarsh</figcaption>
@@ -1990,24 +2640,16 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Fullscreen menu -->
-  <div class="overlay menu-overlay" id="fullscreenMenu" hidden role="dialog" aria-modal="true" aria-label="Fullscreen menu">
-    <div class="overlay-backdrop" data-close-overlay></div>
-    <div class="overlay-box menu-box">
-      <button class="overlay-close" type="button" data-close-overlay aria-label="Close menu">&times;</button>
-      <nav class="menu-nav" aria-label="Fullscreen navigation">
-        <button class="menu-link" style="--i:0" type="button" data-scroll-to="top"><span class="menu-num">01</span>Home</button>
-        <button class="menu-link" style="--i:1" type="button" data-scroll-to="projects"><span class="menu-num">02</span>Projects</button>
-        <button class="menu-link" style="--i:2" type="button" data-scroll-to="skills"><span class="menu-num">03</span>Skills</button>
-        <button class="menu-link" style="--i:3" type="button" data-scroll-to="education"><span class="menu-num">04</span>Education</button>
-        <button class="menu-link" style="--i:4" type="button" data-scroll-to="experience"><span class="menu-num">05</span>Experience</button>
-        <button class="menu-link" style="--i:5" type="button" data-scroll-to="achievements"><span class="menu-num">06</span>Achievements</button>
-        <button class="menu-link" style="--i:6" type="button" data-scroll-to="certifications"><span class="menu-num">07</span>Certifications</button>
-        <button class="menu-link" style="--i:7" type="button" data-scroll-to="languages"><span class="menu-num">08</span>Languages &amp; Hobbies</button>
-        <button class="menu-link" style="--i:8" type="button" data-scroll-to="learning"><span class="menu-num">09</span>Currently Learning</button>
-        <button class="menu-link" style="--i:9" type="button" data-scroll-to="contact"><span class="menu-num">10</span>Contact</button>
-        <button class="menu-link" style="--i:10" type="button" data-scroll-to="guestbook"><span class="menu-num">11</span>Guestbook</button>
-      </nav>
+  <div class="tour-card" id="tourCard" hidden role="dialog" aria-label="Guided tour">
+    <p class="tour-title" id="tourTitle">Welcome</p>
+    <p class="tour-text" id="tourText"></p>
+    <div class="tour-row">
+      <span class="tour-count" id="tourCount"></span>
+      <span class="tour-btns">
+        <button class="btn btn-outline btn-small" id="tourClose" type="button">Close</button>
+        <button class="btn btn-outline btn-small" id="tourPrev" type="button">Previous</button>
+        <button class="btn btn-gold btn-small" id="tourNext" type="button">Next</button>
+      </span>
     </div>
   </div>
 
@@ -2020,7 +2662,7 @@
     <button class="fab-main" id="fabToggle" type="button" aria-expanded="false" aria-controls="fabActions" aria-label="Quick actions">+</button>
   </div>
 
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
 
   <button class="back-top" id="backToTop" type="button" aria-label="Back to top">
     <svg class="top-ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="ring-bg" cx="18" cy="18" r="15.5"></circle><circle class="ring-fg" id="topProgressRing" cx="18" cy="18" r="15.5"></circle></svg>
@@ -2245,6 +2887,9 @@
 
       var swatches = document.querySelectorAll(".swatch[data-accent-value]");
       function applyAccent(value) {
+        document.documentElement.style.removeProperty("--gold");
+        document.documentElement.style.removeProperty("--gold-light");
+        document.documentElement.style.removeProperty("--line");
         document.documentElement.setAttribute("data-accent", value);
         swatches.forEach(function (s) {
           var on = s.getAttribute("data-accent-value") === value;
@@ -2276,6 +2921,22 @@
       if (incBtn) incBtn.addEventListener("click", function () { fontSize += 2; applyFontSize(); });
       if (!isNaN(savedFont)) applyFontSize();
 
+      // Customize panel: header ka button panel khulta/band karta hai, Esc se bhi band
+      var customizeToggle = document.getElementById("customizeToggle");
+      var customizePanel = document.getElementById("customizePanel");
+      if (customizeToggle && customizePanel) {
+        function setCustomizeOpen(open) {
+          customizePanel.hidden = !open;
+          customizeToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        customizeToggle.addEventListener("click", function () {
+          setCustomizeOpen(customizePanel.hidden);
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && !customizePanel.hidden) setCustomizeOpen(false);
+        });
+      }
+
       // Compact print view toggle
       var compactBtn = document.getElementById("compactToggle");
       if (compactBtn) {
@@ -2285,7 +2946,7 @@
         });
       }
 
-      // Contact form (frontend demo: validation + message, abhi kahin send nahi hota)
+      // Contact form (Formspree backend: form ki action me apni form ID lagao)
       var contactForm = document.getElementById("contactForm");
       var formStatus = document.getElementById("formStatus");
       if (contactForm) {
@@ -2296,9 +2957,28 @@
             if (formStatus) formStatus.textContent = "Please fill all fields correctly.";
             return;
           }
-          if (formStatus) formStatus.textContent = "Thank you! Your message is filled in this demo — it has not been sent yet.";
-          showToast("Message filled (demo) — not sent yet.");
-          contactForm.reset();
+          var submitBtn = contactForm.querySelector('button[type="submit"]');
+          if (formStatus) formStatus.textContent = "Sending…";
+          if (submitBtn) submitBtn.disabled = true;
+          fetch(contactForm.action, {
+            method: "POST",
+            body: new FormData(contactForm),
+            headers: { "Accept": "application/json" }
+          }).then(function (response) {
+            if (response.ok) {
+              if (formStatus) formStatus.textContent = "Thank you! Your message has been sent.";
+              showToast("Message sent. Thank you!");
+              contactForm.reset();
+            } else {
+              if (formStatus) formStatus.textContent = "Message nahi bhejha ja saka — dobara try karo, ya Formspree form ID check karo.";
+              showToast("Message could not be sent.");
+            }
+          }).catch(function () {
+            if (formStatus) formStatus.textContent = "Network error — message nahi bhejha ja saka. Dobara try karo.";
+            showToast("Network error. Please try again.");
+          }).finally(function () {
+            if (submitBtn) submitBtn.disabled = false;
+          });
         });
       }
 
@@ -2657,17 +3337,6 @@
       var typedBuffer = "";
       function celebrateUtkarsh() {
         showToast("Hello, I'm Utkarsh!");
-        var photo = document.getElementById("photoBtn");
-        var rect = photo ? photo.getBoundingClientRect() : { left: window.innerWidth / 2, top: 200, width: 0, height: 0 };
-        for (var i = 0; i < 18; i++) {
-          var s = document.createElement("span");
-          s.className = "sparkle";
-          s.style.left = (rect.left + rect.width / 2 + (Math.random() * 220 - 110)) + "px";
-          s.style.top = (rect.top + rect.height / 2 + (Math.random() * 120 - 60)) + "px";
-          s.style.animationDelay = (Math.random() * 0.15) + "s";
-          document.body.appendChild(s);
-          (function (el) { window.setTimeout(function () { el.remove(); }, 1300); })(s);
-        }
       }
       document.addEventListener("keydown", function (event) {
         if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -2939,6 +3608,90 @@
         img.addEventListener("error", hideSlot);
       });
 
+      // Certificate thumbs: click par lightbox me badi image (View button se original PDF bhi khulta hai)
+      document.querySelectorAll(".cert-thumb").forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          var img = link.querySelector("img");
+          var light = document.getElementById("photoLightbox");
+          if (!img || !light) return;
+          var lightImg = light.querySelector("img");
+          var cap = light.querySelector("figcaption");
+          var card = link.closest(".cert-card");
+          var titleEl = card ? card.querySelector(".cert-title") : null;
+          if (lightImg) { lightImg.src = img.src; lightImg.style.filter = ""; lightImg.classList.remove("zoomed"); }
+          if (cap) cap.textContent = titleEl ? titleEl.textContent : "Certificate";
+          var prevBtn = document.getElementById("lightboxPrev");
+          var nextBtn = document.getElementById("lightboxNext");
+          if (prevBtn) prevBtn.hidden = true;
+          if (nextBtn) nextBtn.hidden = true;
+          openOverlay("photoLightbox");
+        });
+      });
+
+      /* ----- Certificates carousel (arrows / dots / swipe) ----- */
+      var certTrack = document.getElementById("certTrack");
+      var certPrevBtn = document.getElementById("certPrev");
+      var certNextBtn = document.getElementById("certNext");
+      var certDotsEl = document.getElementById("certDots");
+      var certPositionEl = document.getElementById("certPosition");
+      if (certTrack) {
+        var certCards = certTrack.querySelectorAll(".cert-card");
+        var certIndex = 0;
+        function certVisibleCount() {
+          if (window.matchMedia("(max-width: 640px)").matches) return 1;
+          if (window.matchMedia("(max-width: 900px)").matches) return 2;
+          return 3;
+        }
+        function certMaxIndex() {
+          return Math.max(0, certCards.length - certVisibleCount());
+        }
+        function certRenderDots() {
+          if (!certDotsEl) return;
+          certDotsEl.innerHTML = "";
+          var pages = certMaxIndex() + 1;
+          for (var i = 0; i < pages; i++) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "cert-dot" + (i === certIndex ? " active" : "");
+            dot.setAttribute("aria-label", "Go to certificates " + (i + 1) + " to " + Math.min(certCards.length, i + certVisibleCount()));
+            (function (page) {
+              dot.addEventListener("click", function () { certGoTo(page); });
+            })(i);
+            certDotsEl.appendChild(dot);
+          }
+        }
+        function certGoTo(index) {
+          certIndex = Math.max(0, Math.min(index, certMaxIndex()));
+          var firstCard = certCards[0];
+          var gapPx = parseFloat(window.getComputedStyle(certTrack).gap) || 0;
+          var step = firstCard ? firstCard.getBoundingClientRect().width + gapPx : 0;
+          certTrack.style.transform = "translateX(" + (-certIndex * step) + "px)";
+          if (certPrevBtn) certPrevBtn.disabled = certIndex <= 0;
+          if (certNextBtn) certNextBtn.disabled = certIndex >= certMaxIndex();
+          if (certPositionEl) {
+            var end = Math.min(certCards.length, certIndex + certVisibleCount());
+            certPositionEl.textContent = (certIndex + 1) + "–" + end + " of " + certCards.length;
+          }
+          certRenderDots();
+        }
+        if (certPrevBtn) certPrevBtn.addEventListener("click", function () { certGoTo(certIndex - 1); });
+        if (certNextBtn) certNextBtn.addEventListener("click", function () { certGoTo(certIndex + 1); });
+        var certTouchStartX = null;
+        certTrack.addEventListener("touchstart", function (event) {
+          certTouchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+        certTrack.addEventListener("touchend", function (event) {
+          if (certTouchStartX === null) return;
+          var dx = event.changedTouches[0].clientX - certTouchStartX;
+          certTouchStartX = null;
+          if (Math.abs(dx) < 40) return;
+          certGoTo(certIndex + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+        window.addEventListener("resize", function () { certGoTo(certIndex); });
+        certGoTo(0);
+      }
+
       // Guestbook (localStorage, sirf isi browser me save)
       var guestForm = document.getElementById("guestbookForm");
       var guestList = document.getElementById("guestList");
@@ -2957,7 +3710,8 @@
         if (!guestList) return;
         var guests = loadGuests();
         guestList.innerHTML = "";
-        guests.slice().reverse().forEach(function (g) {
+        guests.slice().reverse().forEach(function (g, i) {
+          var actualIndex = guests.length - 1 - i;
           var li = document.createElement("li");
           var nameEl = document.createElement("span");
           nameEl.className = "guest-name";
@@ -2971,6 +3725,31 @@
           li.appendChild(nameEl);
           li.appendChild(msgEl);
           li.appendChild(dateEl);
+          if (g.signature) {
+            var signImg = document.createElement("img");
+            signImg.className = "guest-sign";
+            signImg.src = g.signature;
+            signImg.alt = "Signature of " + g.name;
+            li.appendChild(signImg);
+          }
+          var reactions = document.createElement("div");
+          reactions.className = "guest-reactions";
+          [["clap", "Clap"], ["heart", "Heart"]].forEach(function (pair) {
+            var field = pair[0];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = pair[1] + " · " + (g[field] || 0);
+            btn.addEventListener("click", function () {
+              var fresh = loadGuests();
+              if (fresh[actualIndex]) {
+                fresh[actualIndex][field] = (fresh[actualIndex][field] || 0) + 1;
+                saveGuests(fresh);
+                renderGuests();
+              }
+            });
+            reactions.appendChild(btn);
+          });
+          li.appendChild(reactions);
           guestList.appendChild(li);
         });
         if (guestEmpty) guestEmpty.hidden = guests.length > 0;
@@ -2982,9 +3761,14 @@
           var nameInput = document.getElementById("guestName");
           var msgInput = document.getElementById("guestMessage");
           var guests = loadGuests();
+          var signatureData = null;
+          try { signatureData = (typeof hasSignature !== "undefined" && hasSignature && signatureCanvas) ? signatureCanvas.toDataURL("image/png") : null; } catch (e) { signatureData = null; }
           guests.push({
             name: nameInput.value.trim(),
             message: msgInput.value.trim(),
+            signature: signatureData,
+            clap: 0,
+            heart: 0,
             date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
           });
           if (guests.length > 50) guests = guests.slice(-50);
@@ -3081,11 +3865,6 @@
       if (readValue("portfolio-sidebar") === "on") applySidebar(true);
 
       // Fullscreen menu open/close
-      var menuBtn = document.getElementById("menuBtn");
-      if (menuBtn) menuBtn.addEventListener("click", function () { openOverlay("fullscreenMenu"); });
-      document.querySelectorAll(".menu-link").forEach(function (link) {
-        link.addEventListener("click", function () { closeOverlay(document.getElementById("fullscreenMenu")); });
-      });
       document.querySelectorAll(".sidebar-nav button").forEach(function (b) {
         b.addEventListener("click", function () {
           if (window.innerWidth <= 900) {
@@ -3136,7 +3915,6 @@
         { sel: "#helpBtn", en: "? Keyboard shortcuts", hi: "? कीबोर्ड शॉर्टकट्स" },
         { sel: "#readableToggle", en: "Readable font", hi: "पठनीय फ़ॉन्ट" },
         { sel: "#contrastToggle", en: "High contrast", hi: "उच्च कंट्रास्ट" },
-        { sel: "#menuBtn", en: "Menu", hi: "मेनू" },
         { sel: "#sidebarToggle", en: "Sidebar", hi: "साइडबार" },
         { sel: "#zenToggle", en: "Zen", hi: "ज़ेन" },
         { sel: '#contactForm button[type="submit"]', en: "Send message", hi: "संदेश भेजें" },
@@ -3169,7 +3947,7 @@
         var panelsH3 = document.querySelectorAll(".panel h3");
         if (panelsH3[0]) panelsH3[0].textContent = hindi ? "भाषाएँ" : "Languages";
         if (panelsH3[1]) panelsH3[1].textContent = hindi ? "शौक" : "Hobbies";
-        document.querySelectorAll(".nav-btn, .mobile-nav button, .side-dot span, .menu-link, .sidebar-nav button").forEach(function (el) {
+        document.querySelectorAll(".nav-btn, .mobile-nav button, .side-dot span, .sidebar-nav button").forEach(function (el) {
           for (var i = 0; i < el.childNodes.length; i++) {
             var node = el.childNodes[i];
             if (node.nodeType !== 3) continue;
@@ -3196,32 +3974,6 @@
       if (readValue("portfolio-lang") === "hi") {
         document.body.classList.add("lang-hi");
         applyLang("hi");
-      }
-
-      // Confetti burst (guestbook sign / vCard download par)
-      function burstAt(el) {
-        if (reduced || !el) return;
-        var rect = el.getBoundingClientRect();
-        for (var i = 0; i < 16; i++) {
-          var s = document.createElement("span");
-          s.className = "sparkle";
-          s.style.left = (rect.left + rect.width / 2 + (Math.random() * 220 - 110)) + "px";
-          s.style.top = (rect.top + rect.height / 2 + (Math.random() * 100 - 50)) + "px";
-          s.style.animationDelay = (Math.random() * 0.15) + "s";
-          document.body.appendChild(s);
-          (function (spark) { window.setTimeout(function () { spark.remove(); }, 1300); })(s);
-        }
-      }
-      if (guestForm) {
-        guestForm.addEventListener("submit", function () {
-          if (guestForm.checkValidity()) {
-            var guestSubmitBtn = guestForm.querySelector('button[type="submit"]');
-            burstAt(guestSubmitBtn);
-          }
-        });
-      }
-      if (vcardBtn) {
-        vcardBtn.addEventListener("click", function () { burstAt(vcardBtn); });
       }
 
       // Online/offline pill
@@ -3352,6 +4104,1450 @@
         else if ((event.key === "+" || event.key === "=") && lightboxImg) lightboxImg.classList.add("zoomed");
         else if (event.key === "-" && lightboxImg) lightboxImg.classList.remove("zoomed");
       });
+
+      // Particle network background (hero)
+      var particleCanvas = document.getElementById("particleCanvas");
+      // Mobile (touch) par particle animation band — performance ke liye sirf desktop/fine pointer par
+      if (particleCanvas && heroEl && !window.matchMedia("(pointer: coarse)").matches) {
+        var pCtx = particleCanvas.getContext("2d");
+        var particles = [];
+        var particleMouse = null;
+        function initParticles() {
+          particleCanvas.width = heroEl.clientWidth;
+          particleCanvas.height = heroEl.clientHeight;
+          var count = Math.min(70, Math.max(24, Math.floor((particleCanvas.width * particleCanvas.height) / 22000)));
+          particles = [];
+          for (var i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * particleCanvas.width,
+              y: Math.random() * particleCanvas.height,
+              vx: (Math.random() - 0.5) * 0.35,
+              vy: (Math.random() - 0.5) * 0.35,
+              r: Math.random() * 1.8 + 0.8
+            });
+          }
+        }
+        function drawParticles() {
+          pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+          var j, k, p, q, dx, dy, dist;
+          for (j = 0; j < particles.length; j++) {
+            p = particles[j];
+            for (k = j + 1; k < particles.length; k++) {
+              q = particles[k];
+              dx = p.x - q.x; dy = p.y - q.y;
+              dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 115) {
+                pCtx.strokeStyle = "rgba(201, 162, 39," + (0.22 * (1 - dist / 115)) + ")";
+                pCtx.lineWidth = 1;
+                pCtx.beginPath(); pCtx.moveTo(p.x, p.y); pCtx.lineTo(q.x, q.y); pCtx.stroke();
+              }
+            }
+            if (particleMouse) {
+              dx = p.x - particleMouse.x; dy = p.y - particleMouse.y;
+              dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 140) {
+                pCtx.strokeStyle = "rgba(227, 193, 90," + (0.5 * (1 - dist / 140)) + ")";
+                pCtx.beginPath(); pCtx.moveTo(p.x, p.y); pCtx.lineTo(particleMouse.x, particleMouse.y); pCtx.stroke();
+              }
+            }
+          }
+          for (j = 0; j < particles.length; j++) {
+            p = particles[j];
+            pCtx.fillStyle = "rgba(227, 193, 90, 0.75)";
+            pCtx.beginPath(); pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); pCtx.fill();
+          }
+        }
+        function stepParticles() {
+          var rect = heroEl.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            for (var i = 0; i < particles.length; i++) {
+              var p = particles[i];
+              p.x += p.vx; p.y += p.vy;
+              if (p.x < 0 || p.x > particleCanvas.width) p.vx = -p.vx;
+              if (p.y < 0 || p.y > particleCanvas.height) p.vy = -p.vy;
+            }
+            drawParticles();
+          }
+          window.requestAnimationFrame(stepParticles);
+        }
+        initParticles();
+        if (reduced) {
+          drawParticles();
+        } else {
+          window.requestAnimationFrame(stepParticles);
+        }
+        window.addEventListener("resize", function () { initParticles(); if (reduced) drawParticles(); });
+        heroEl.addEventListener("mousemove", function (e) {
+          var rect = heroEl.getBoundingClientRect();
+          particleMouse = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        });
+        heroEl.addEventListener("mouseleave", function () { particleMouse = null; });
+      }
+
+      // Cursor trail gold dust (desktop)
+      if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+        var lastTrail = 0;
+        document.addEventListener("mousemove", function (e) {
+          var now = Date.now();
+          if (now - lastTrail < 45) return;
+          if (document.querySelectorAll(".trail-dot").length > 24) return;
+          lastTrail = now;
+          var dot = document.createElement("span");
+          dot.className = "trail-dot";
+          dot.style.left = (e.clientX - 2 + (Math.random() * 10 - 5)) + "px";
+          dot.style.top = (e.clientY - 2) + "px";
+          document.body.appendChild(dot);
+          setTimeout(function () { dot.remove(); }, 650);
+        });
+      }
+
+      // Lightbox B/W slider + reset on photo/gallery open
+      var photoBW = document.getElementById("photoBW");
+      if (photoBW && lightboxImg) {
+        photoBW.addEventListener("input", function () {
+          lightboxImg.style.filter = "grayscale(" + photoBW.value + "%)";
+        });
+      }
+      function resetPhotoBW() {
+        if (photoBW) photoBW.value = "0";
+        if (lightboxImg) lightboxImg.style.filter = "";
+      }
+      if (photoBtn) photoBtn.addEventListener("click", resetPhotoBW);
+      document.querySelectorAll(".gallery-item").forEach(function (item) {
+        item.addEventListener("click", resetPhotoBW);
+      });
+
+      // Background pattern switch
+      var patternBtn = document.getElementById("patternToggle");
+      var patterns = [
+        { cls: "", label: "Off" },
+        { cls: "pattern-dots", label: "Dots" },
+        { cls: "pattern-grid", label: "Grid" },
+        { cls: "pattern-lines", label: "Lines" }
+      ];
+      var patternIndex = 0;
+      function applyPattern(idx, announce) {
+        patternIndex = ((idx % patterns.length) + patterns.length) % patterns.length;
+        document.body.classList.remove("pattern-dots", "pattern-grid", "pattern-lines");
+        if (patterns[patternIndex].cls) document.body.classList.add(patterns[patternIndex].cls);
+        if (patternBtn) patternBtn.textContent = "Pattern: " + patterns[patternIndex].label;
+        if (announce) {
+          storeValue("portfolio-pattern", String(patternIndex));
+          showToast("Background pattern: " + patterns[patternIndex].label);
+        }
+      }
+      if (patternBtn) patternBtn.addEventListener("click", function () { applyPattern(patternIndex + 1, true); });
+      var savedPattern = parseInt(readValue("portfolio-pattern") || "0", 10);
+      if (!isNaN(savedPattern) && savedPattern > 0) applyPattern(savedPattern, false);
+
+      // Visitor local time
+      var visitorEl = document.getElementById("visitorTime");
+      function updateVisitorTime() {
+        if (!visitorEl) return;
+        visitorEl.textContent = new Intl.DateTimeFormat("en-IN", { hour: "numeric", minute: "2-digit", hour12: true }).format(new Date());
+      }
+      updateVisitorTime();
+      setInterval(updateVisitorTime, 30000);
+
+      // Scroll-snap mode
+      var snapBtn = document.getElementById("snapToggle");
+      function applySnap(on) {
+        document.documentElement.classList.toggle("snap-mode", on);
+        if (snapBtn) snapBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (snapBtn) {
+        snapBtn.addEventListener("click", function () {
+          var on = !document.documentElement.classList.contains("snap-mode");
+          applySnap(on);
+          storeValue("portfolio-snap", on ? "on" : "off");
+          showToast(on ? "Snap scroll on." : "Snap scroll off.");
+        });
+      }
+      if (readValue("portfolio-snap") === "on") applySnap(true);
+
+      // Custom accent color picker
+      var accentPicker = document.getElementById("accentPicker");
+      function hexToRgb(hex) {
+        var h = hex.replace("#", "");
+        return [parseInt(h.substring(0, 2), 16), parseInt(h.substring(2, 4), 16), parseInt(h.substring(4, 6), 16)];
+      }
+      function applyCustomAccent(hex) {
+        var rgb = hexToRgb(hex);
+        var light = rgb.map(function (c) { return Math.round(c + (255 - c) * 0.35); });
+        var rootStyle = document.documentElement.style;
+        rootStyle.setProperty("--gold", hex);
+        rootStyle.setProperty("--gold-light", "rgb(" + light.join(",") + ")");
+        rootStyle.setProperty("--line", "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.35)");
+        swatches.forEach(function (s) {
+          s.classList.remove("active");
+          s.setAttribute("aria-pressed", "false");
+        });
+      }
+      if (accentPicker) {
+        accentPicker.addEventListener("input", function () { applyCustomAccent(accentPicker.value); });
+        accentPicker.addEventListener("change", function () {
+          storeValue("portfolio-custom-accent", accentPicker.value);
+          showToast("Custom accent color applied.");
+        });
+      }
+      var savedCustomAccent = readValue("portfolio-custom-accent");
+      if (savedCustomAccent && accentPicker) {
+        accentPicker.value = savedCustomAccent;
+        applyCustomAccent(savedCustomAccent);
+      }
+
+      // Guided tour
+      var tourCard = document.getElementById("tourCard");
+      var tourTitleEl = document.getElementById("tourTitle");
+      var tourTextEl = document.getElementById("tourText");
+      var tourCountEl = document.getElementById("tourCount");
+      var tourPrevBtn = document.getElementById("tourPrev");
+      var tourNextBtn = document.getElementById("tourNext");
+      var tourSteps = [
+        { id: "top", title: "Welcome", text: "This is Utkarsh's portfolio — B.Tech CSE (AI & ML) student at PP Savani University, Surat." },
+        { id: "projects", title: "Projects", text: "burger_plus, vistora and AgriSmart. Use the filter or search above, and tap + on any project for its details." },
+        { id: "skills", title: "Skills", text: "Coding, Office / Typing, Communication and Teamwork — all at Intermediate level." },
+        { id: "education", title: "Education", text: "B.Tech CSE (AI & ML), PP Savani University, Surat, 2025 – 2029." },
+        { id: "learning", title: "Currently Learning", text: "Python, C/C++, JavaScript and Java — try the live JavaScript playground here." },
+        { id: "contact", title: "Contact", text: "Send a message with the form, or download the contact card (.vcf)." },
+        { id: "guestbook", title: "Guestbook", text: "Leave a short message and signature — it is saved in your own browser." }
+      ];
+      var tourIndex = 0;
+      function renderTour() {
+        var step = tourSteps[tourIndex];
+        if (!step) return;
+        if (tourTitleEl) tourTitleEl.textContent = step.title;
+        if (tourTextEl) tourTextEl.textContent = step.text;
+        if (tourCountEl) tourCountEl.textContent = (tourIndex + 1) + " / " + tourSteps.length;
+        if (tourPrevBtn) tourPrevBtn.disabled = tourIndex === 0;
+        if (tourNextBtn) tourNextBtn.textContent = tourIndex === tourSteps.length - 1 ? "Finish" : "Next";
+        goTo(step.id);
+      }
+      function closeTour() { if (tourCard) tourCard.hidden = true; }
+      var tourBtn = document.getElementById("tourBtn");
+      if (tourBtn) {
+        tourBtn.addEventListener("click", function () {
+          tourIndex = 0;
+          if (tourCard) tourCard.hidden = false;
+          renderTour();
+        });
+      }
+      if (tourNextBtn) {
+        tourNextBtn.addEventListener("click", function () {
+          if (tourIndex >= tourSteps.length - 1) closeTour();
+          else { tourIndex++; renderTour(); }
+        });
+      }
+      if (tourPrevBtn) {
+        tourPrevBtn.addEventListener("click", function () {
+          if (tourIndex > 0) { tourIndex--; renderTour(); }
+        });
+      }
+      var tourCloseBtn = document.getElementById("tourClose");
+      if (tourCloseBtn) tourCloseBtn.addEventListener("click", closeTour);
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && tourCard && !tourCard.hidden) closeTour();
+      });
+
+      // Live JavaScript playground
+      var runCodeBtn = document.getElementById("runCodeBtn");
+      var codeInput = document.getElementById("codeInput");
+      var codeOutput = document.getElementById("codeOutput");
+      if (runCodeBtn && codeInput && codeOutput) {
+        runCodeBtn.addEventListener("click", function () {
+          var logs = [];
+          function fakeLog() {
+            var parts = [];
+            for (var i = 0; i < arguments.length; i++) {
+              var a = arguments[i];
+              try { parts.push(typeof a === "object" ? JSON.stringify(a) : String(a)); }
+              catch (e) { parts.push(String(a)); }
+            }
+            logs.push(parts.join(" "));
+          }
+          try {
+            new Function("console", codeInput.value)({ log: fakeLog });
+          } catch (err) {
+            logs.push("Error: " + err.message);
+          }
+          codeOutput.textContent = logs.length ? logs.join("\n") : "No output. Try console.log(\"hello\").";
+        });
+      }
+
+      /* ----- Languages & Hobbies (interactive) -----
+         CONFIG: lists yahan se badlo — add/edit/remove karke file save karo,
+         badges/chips khud usi hisaab se ban jayenge. */
+      var PROGRAMMING_LANGUAGES = ["Python", "C/C++", "JavaScript", "Java"];
+      var MUSIC_GENRES = ["Bollywood", "Punjabi", "Hip-Hop", "Rap", "Pop", "Lo-fi", "EDM", "Romantic", "Sad / Emotional", "Classical", "Indie", "Other"];
+      var SPORTS_OPTIONS = ["Badminton", "Cricket", "Football", "Basketball", "Volleyball", "Table Tennis", "Other"];
+
+      // Coding badges (upar wali config list se bante hain)
+      var codingListEl = document.getElementById("codingList");
+      if (codingListEl) {
+        PROGRAMMING_LANGUAGES.forEach(function (lang) {
+          var badge = document.createElement("li");
+          badge.className = "coding-badge";
+          badge.textContent = lang;
+          codingListEl.appendChild(badge);
+        });
+        var codingSummaryEl = document.getElementById("codingSummary");
+        if (codingSummaryEl) codingSummaryEl.textContent = PROGRAMMING_LANGUAGES.length + " languages";
+      }
+
+      // Hobby cards: ek samay par ek hi panel khulta hai, dobara click par band
+      var hobbyCards = document.querySelectorAll(".hobby-card");
+      var hobbyPanels = document.querySelectorAll(".hobby-panel");
+      if (hobbyCards.length && hobbyPanels.length) {
+        hobbyCards.forEach(function (card) {
+          card.addEventListener("click", function () {
+            var target = card.getAttribute("data-hobby");
+            var wasOpen = card.getAttribute("aria-expanded") === "true";
+            hobbyCards.forEach(function (c) {
+              c.setAttribute("aria-expanded", "false");
+              c.classList.remove("active");
+            });
+            hobbyPanels.forEach(function (p) { p.hidden = true; });
+            if (!wasOpen) {
+              card.setAttribute("aria-expanded", "true");
+              card.classList.add("active");
+              var panel = document.getElementById("hobby-panel-" + target);
+              if (panel) panel.hidden = false;
+            }
+          });
+        });
+      }
+
+      // Multi-select pasand (Music / Sports): pehle draft me chuno, "Save preferences" dabane par hi save hoga.
+      // Kuch bhi auto-select nahi hota — jo save hai wahi profile par dikhta hai, dobara edit kabhi bhi.
+      function hobbyPrefsInit(config) {
+        var container = document.getElementById(config.containerId);
+        var otherWrap = document.getElementById(config.otherWrapId);
+        var otherInput = document.getElementById(config.otherInputId);
+        var savedEl = document.getElementById(config.savedId);
+        var emptyEl = document.getElementById(config.emptyId);
+        var summaryEl = document.getElementById(config.summaryId);
+        var saveBtn = document.getElementById(config.saveBtnId);
+        if (!container) return;
+        var savedSelected = [];
+        var savedOther = "";
+        var draftSelected = [];
+        var draftOther = "";
+        try {
+          var raw = readValue(config.storageKey);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.selected)) savedSelected = parsed.selected;
+            if (parsed && typeof parsed.other === "string") savedOther = parsed.other;
+          }
+        } catch (e) {}
+        function savedValues() {
+          return savedSelected.map(function (value) {
+            return value === "Other" && savedOther.trim() ? savedOther.trim() : value;
+          });
+        }
+        function renderSaved() {
+          var values = savedValues();
+          if (savedEl) {
+            savedEl.innerHTML = "";
+            values.forEach(function (value) {
+              var badge = document.createElement("span");
+              badge.className = "pref-saved-badge";
+              badge.textContent = value;
+              savedEl.appendChild(badge);
+            });
+          }
+          if (emptyEl) emptyEl.hidden = values.length > 0;
+          if (summaryEl) summaryEl.textContent = values.join(" · ");
+        }
+        function refreshDraft() {
+          container.querySelectorAll(".pref-chip").forEach(function (chip) {
+            var on = draftSelected.indexOf(chip.getAttribute("data-value")) >= 0;
+            chip.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (otherWrap) otherWrap.hidden = draftSelected.indexOf("Other") < 0;
+          if (otherInput && otherInput.value !== draftOther) otherInput.value = draftOther;
+        }
+        function resetDraft() {
+          draftSelected = savedSelected.slice();
+          draftOther = savedOther;
+          refreshDraft();
+        }
+        config.options.forEach(function (option) {
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "pref-chip";
+          chip.setAttribute("data-value", option);
+          chip.setAttribute("aria-pressed", "false");
+          chip.textContent = option;
+          chip.addEventListener("click", function () {
+            var at = draftSelected.indexOf(option);
+            if (at >= 0) draftSelected.splice(at, 1);
+            else draftSelected.push(option);
+            refreshDraft();
+          });
+          container.appendChild(chip);
+        });
+        if (otherInput) {
+          otherInput.addEventListener("input", function () {
+            draftOther = otherInput.value;
+            refreshDraft();
+          });
+        }
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            savedSelected = draftSelected.slice();
+            savedOther = draftOther;
+            storeValue(config.storageKey, JSON.stringify({ selected: savedSelected, other: savedOther }));
+            renderSaved();
+            showToast(config.savedToast);
+          });
+        }
+        var hobbyCardBtn = document.querySelector('.hobby-card[data-hobby="' + config.hobbyName + '"]');
+        if (hobbyCardBtn) {
+          hobbyCardBtn.addEventListener("click", function () { resetDraft(); });
+        }
+        resetDraft();
+        renderSaved();
+      }
+      hobbyPrefsInit({ hobbyName: "music", containerId: "musicGenres", otherWrapId: "musicOtherWrap", otherInputId: "musicOtherInput", savedId: "musicSaved", emptyId: "musicEmpty", summaryId: "musicSummary", saveBtnId: "musicSaveBtn", storageKey: "portfolio-music-prefs", savedToast: "Music preferences saved.", options: MUSIC_GENRES });
+      hobbyPrefsInit({ hobbyName: "sports", containerId: "sportsOptions", otherWrapId: "sportsOtherWrap", otherInputId: "sportsOtherInput", savedId: "sportsSaved", emptyId: "sportsEmpty", summaryId: "sportsSummary", saveBtnId: "sportsSaveBtn", storageKey: "portfolio-sports-prefs", savedToast: "Sports preferences saved.", options: SPORTS_OPTIONS });
+
+      /* ----- Memory Match ----- */
+      var memoryGrid = document.getElementById("memoryGrid");
+      var memoryStatus = document.getElementById("memoryStatus");
+      var memoryStartBtn = document.getElementById("memoryStartBtn");
+      if (memoryGrid && memoryStartBtn) {
+        var memorySymbols = ["★", "♥", "◆", "●", "▲", "✿"];
+        var memoryFirst = null, memoryLock = false, memoryMoves = 0, memoryPairs = 0;
+        function memoryMessage() {
+          if (memoryStatus) memoryStatus.textContent = "Moves: " + memoryMoves + " · Pairs: " + memoryPairs + "/6";
+        }
+        function startMemory() {
+          var deck = memorySymbols.concat(memorySymbols);
+          for (var i = deck.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+          }
+          memoryFirst = null; memoryLock = false; memoryMoves = 0; memoryPairs = 0;
+          memoryGrid.innerHTML = "";
+          deck.forEach(function (symbol) {
+            var card = document.createElement("button");
+            card.type = "button";
+            card.className = "memory-card";
+            card.setAttribute("data-symbol", symbol);
+            card.setAttribute("aria-label", "Memory card");
+            var face = document.createElement("span");
+            face.className = "face";
+            face.textContent = symbol;
+            card.appendChild(face);
+            card.addEventListener("click", function () {
+              if (memoryLock || card.classList.contains("flipped") || card.classList.contains("matched")) return;
+              card.classList.add("flipped");
+              if (!memoryFirst) { memoryFirst = card; return; }
+              memoryMoves += 1;
+              var first = memoryFirst;
+              memoryFirst = null;
+              if (first.getAttribute("data-symbol") === card.getAttribute("data-symbol")) {
+                first.classList.add("matched");
+                card.classList.add("matched");
+                first.disabled = true;
+                card.disabled = true;
+                memoryPairs += 1;
+                if (memoryPairs === 6) {
+                  if (memoryStatus) memoryStatus.textContent = "You win! Moves: " + memoryMoves;
+                  showToast("Memory Match won in " + memoryMoves + " moves!");
+                } else {
+                  memoryMessage();
+                }
+              } else {
+                memoryLock = true;
+                memoryMessage();
+                window.setTimeout(function () {
+                  first.classList.remove("flipped");
+                  card.classList.remove("flipped");
+                  memoryLock = false;
+                }, 650);
+              }
+            });
+            memoryGrid.appendChild(card);
+          });
+          memoryMessage();
+        }
+        memoryStartBtn.addEventListener("click", startMemory);
+      }
+
+      /* ----- Tic-Tac-Toe vs Computer ----- */
+      var tttGrid = document.getElementById("tttGrid");
+      var tttStatus = document.getElementById("tttStatus");
+      var tttScoreEl = document.getElementById("tttScore");
+      var tttRestartBtn = document.getElementById("tttRestartBtn");
+      if (tttGrid && tttRestartBtn) {
+        var tttBoard = ["", "", "", "", "", "", "", "", ""];
+        var tttCells = [];
+        var tttOver = true, tttTurn = "X", tttStarterX = true;
+        var tttWins = { you: 0, draws: 0, cpu: 0 };
+        var tttLines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+        function tttWinnerOf(board) {
+          for (var i = 0; i < tttLines.length; i++) {
+            var line = tttLines[i];
+            if (board[line[0]] !== "" && board[line[0]] === board[line[1]] && board[line[1]] === board[line[2]]) return board[line[0]];
+          }
+          return null;
+        }
+        function tttScoreText() {
+          if (tttScoreEl) tttScoreEl.textContent = "You " + tttWins.you + " · Draws " + tttWins.draws + " · Computer " + tttWins.cpu;
+        }
+        function tttRender() {
+          tttCells.forEach(function (cell, i) {
+            cell.textContent = tttBoard[i];
+            cell.disabled = tttOver || tttBoard[i] !== "" || tttTurn !== "X";
+          });
+        }
+        function tttSetStatus(text) { if (tttStatus) tttStatus.textContent = text; }
+        function tttFinish(winner) {
+          tttOver = true;
+          if (winner === "X") { tttWins.you += 1; tttSetStatus("You win!"); showToast("Tic-Tac-Toe: You win!"); }
+          else if (winner === "O") { tttWins.cpu += 1; tttSetStatus("Computer wins"); showToast("Tic-Tac-Toe: Computer wins"); }
+          else { tttWins.draws += 1; tttSetStatus("Draw!"); }
+          tttScoreText();
+          tttRender();
+        }
+        function tttAfterMove(mark) {
+          var winner = tttWinnerOf(tttBoard);
+          if (winner) { tttFinish(winner); return; }
+          if (tttBoard.indexOf("") === -1) { tttFinish(null); return; }
+          if (mark === "X") {
+            tttTurn = "O";
+            tttSetStatus("Computer thinking…");
+            tttRender();
+            window.setTimeout(tttCpuMove, 450);
+          } else {
+            tttTurn = "X";
+            tttSetStatus("Your turn (X)");
+            tttRender();
+          }
+        }
+        function tttFindWin(mark) {
+          for (var i = 0; i < 9; i++) {
+            if (tttBoard[i] !== "") continue;
+            tttBoard[i] = mark;
+            var won = tttWinnerOf(tttBoard) === mark;
+            tttBoard[i] = "";
+            if (won) return i;
+          }
+          return -1;
+        }
+        function tttCpuMove() {
+          var panel = document.getElementById("game-tictactoe");
+          if (!panel || panel.hidden || tttOver) return;
+          var move = tttFindWin("O");
+          if (move < 0) move = tttFindWin("X");
+          if (move < 0 && tttBoard[4] === "") move = 4;
+          if (move < 0) {
+            var corners = [0, 2, 6, 8].filter(function (n) { return tttBoard[n] === ""; });
+            if (corners.length) move = corners[Math.floor(Math.random() * corners.length)];
+          }
+          if (move < 0) {
+            var empties = [];
+            tttBoard.forEach(function (v, n) { if (v === "") empties.push(n); });
+            move = empties[Math.floor(Math.random() * empties.length)];
+          }
+          if (move >= 0) {
+            tttBoard[move] = "O";
+            tttAfterMove("O");
+          }
+        }
+        for (var tttIndex = 0; tttIndex < 9; tttIndex++) {
+          (function (index) {
+            var cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = "ttt-cell";
+            cell.setAttribute("aria-label", "Cell " + (index + 1));
+            cell.addEventListener("click", function () {
+              if (tttOver || tttTurn !== "X" || tttBoard[index] !== "") return;
+              tttBoard[index] = "X";
+              tttAfterMove("X");
+            });
+            tttGrid.appendChild(cell);
+            tttCells.push(cell);
+          })(tttIndex);
+        }
+        function tttStart() {
+          tttBoard = ["", "", "", "", "", "", "", "", ""];
+          tttOver = false;
+          tttTurn = tttStarterX ? "X" : "O";
+          tttStarterX = !tttStarterX;
+          tttScoreText();
+          if (tttTurn === "X") {
+            tttSetStatus("Your turn (X)");
+            tttRender();
+          } else {
+            tttSetStatus("Computer thinking…");
+            tttRender();
+            window.setTimeout(tttCpuMove, 450);
+          }
+        }
+        tttRestartBtn.addEventListener("click", tttStart);
+        tttRender();
+        tttScoreText();
+      }
+
+      /* ----- Flappy Bird ----- */
+      var flappyCanvas = document.getElementById("flappyCanvas");
+      var flappyStatus = document.getElementById("flappyStatus");
+      var flappyStartBtn = document.getElementById("flappyStartBtn");
+      var flappyFlapBtn = document.getElementById("flappyFlapBtn");
+      if (flappyCanvas && flappyStartBtn) {
+        var fCtx = flappyCanvas.getContext("2d");
+        var FW = 320, FH = 400, FPIPE_W = 62, FGAP = 132, FBIRD_X = 70, FBIRD_R = 13;
+        var fBirdY = 190, fVel = 0, fPipes = [], fScore = 0, fFrame = 0;
+        var fRunning = false, fRaf = null;
+        var fBest = parseInt(readValue("portfolio-flappy-best") || "0", 10) || 0;
+        function fSetStatus(text) { if (flappyStatus) flappyStatus.textContent = text; }
+        function fScoreText() { return "Score: " + fScore + " · Best: " + fBest; }
+        function fDraw() {
+          fCtx.fillStyle = "#050505";
+          fCtx.fillRect(0, 0, FW, FH);
+          fPipes.forEach(function (pipe) {
+            fCtx.fillStyle = "#1c1a14";
+            fCtx.strokeStyle = "#c9a227";
+            fCtx.lineWidth = 2;
+            fCtx.fillRect(pipe.x, 0, FPIPE_W, pipe.gapY);
+            fCtx.strokeRect(pipe.x, -2, FPIPE_W, pipe.gapY + 2);
+            fCtx.fillRect(pipe.x, pipe.gapY + FGAP, FPIPE_W, FH - pipe.gapY - FGAP);
+            fCtx.strokeRect(pipe.x, pipe.gapY + FGAP, FPIPE_W, FH - pipe.gapY - FGAP + 2);
+          });
+          fCtx.fillStyle = "#c9a227";
+          fCtx.beginPath();
+          fCtx.arc(FBIRD_X, fBirdY, FBIRD_R, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.fillStyle = "#f2ede3";
+          fCtx.beginPath();
+          fCtx.arc(FBIRD_X + 5, fBirdY - 4, 3.5, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.fillStyle = "#e3c15a";
+          fCtx.beginPath();
+          fCtx.moveTo(FBIRD_X + FBIRD_R, fBirdY);
+          fCtx.lineTo(FBIRD_X + FBIRD_R + 10, fBirdY + 3);
+          fCtx.lineTo(FBIRD_X + FBIRD_R, fBirdY + 6);
+          fCtx.closePath();
+          fCtx.fill();
+        }
+        function fStop(message) {
+          fRunning = false;
+          if (fRaf) { window.cancelAnimationFrame(fRaf); fRaf = null; }
+          flappyStartBtn.textContent = "Start game";
+          if (fScore > fBest) { fBest = fScore; storeValue("portfolio-flappy-best", String(fBest)); }
+          if (message) fSetStatus(message + " — " + fScoreText());
+        }
+        function fLoop() {
+          var panel = document.getElementById("game-flappy");
+          if (!panel || panel.hidden) { fRunning = false; return; }
+          fVel += 0.42;
+          fBirdY += fVel;
+          fFrame += 1;
+          if (fFrame % 88 === 0) fPipes.push({ x: FW + 10, gapY: 70 + Math.random() * 190, passed: false });
+          for (var i = 0; i < fPipes.length; i++) {
+            var pipe = fPipes[i];
+            pipe.x -= 2.3;
+            if (!pipe.passed && pipe.x + FPIPE_W < FBIRD_X) {
+              pipe.passed = true;
+              fScore += 1;
+              if (fScore > fBest) fBest = fScore;
+              fSetStatus(fScoreText());
+            }
+            var hitPipe = FBIRD_X + FBIRD_R > pipe.x && FBIRD_X - FBIRD_R < pipe.x + FPIPE_W && (fBirdY - FBIRD_R < pipe.gapY || fBirdY + FBIRD_R > pipe.gapY + FGAP);
+            if (hitPipe) { fDraw(); fStop("Game over"); showToast("Flappy Bird game over. Score: " + fScore); return; }
+          }
+          fPipes = fPipes.filter(function (pipe) { return pipe.x + FPIPE_W > -10; });
+          if (fBirdY - FBIRD_R < 0 || fBirdY + FBIRD_R > FH) {
+            fBirdY = Math.max(FBIRD_R, Math.min(FH - FBIRD_R, fBirdY));
+            fDraw();
+            fStop("Game over");
+            showToast("Flappy Bird game over. Score: " + fScore);
+            return;
+          }
+          fDraw();
+          fRaf = window.requestAnimationFrame(fLoop);
+        }
+        function fStart() {
+          fBirdY = 190; fVel = 0; fPipes = []; fScore = 0; fFrame = 0;
+          fRunning = true;
+          flappyStartBtn.textContent = "Restart";
+          fSetStatus(fScoreText());
+          fDraw();
+          if (fRaf) window.cancelAnimationFrame(fRaf);
+          fRaf = window.requestAnimationFrame(fLoop);
+          try { flappyCanvas.focus({ preventScroll: true }); } catch (e) { flappyCanvas.focus(); }
+        }
+        function fFlap() {
+          if (!fRunning) { fStart(); return; }
+          fVel = -7.4;
+        }
+        flappyStartBtn.addEventListener("click", fStart);
+        if (flappyFlapBtn) flappyFlapBtn.addEventListener("click", function () { fFlap(); });
+        flappyCanvas.addEventListener("click", function () { fFlap(); });
+        flappyCanvas.addEventListener("keydown", function (event) {
+          if (event.key === " " || event.key === "ArrowUp") {
+            event.preventDefault();
+            fFlap();
+          }
+        });
+        fSetStatus("Press Start to play" + (fBest ? " · Best: " + fBest : ""));
+        fDraw();
+      }
+
+      /* ----- 2048 ----- */
+      var g2048Grid = document.getElementById("g2048Grid");
+      var g2048Status = document.getElementById("g2048Status");
+      var g2048StartBtn = document.getElementById("g2048StartBtn");
+      if (g2048Grid && g2048StartBtn) {
+        var gBoard = [], gScore = 0, gOver = false, gWon = false;
+        var gBest = parseInt(readValue("portfolio-2048-best") || "0", 10) || 0;
+        function gRender() {
+          g2048Grid.innerHTML = "";
+          gBoard.forEach(function (value) {
+            var tile = document.createElement("div");
+            tile.className = "g2048-tile" + (value ? " t" + value : "");
+            tile.textContent = value || "";
+            g2048Grid.appendChild(tile);
+          });
+          if (g2048Status) {
+            g2048Status.textContent = "Score: " + gScore + " · Best: " + gBest + (gOver ? " · Game over" : gWon ? " · 2048 reached!" : "");
+          }
+        }
+        function gSpawn() {
+          var empty = [];
+          gBoard.forEach(function (value, index) { if (value === 0) empty.push(index); });
+          if (!empty.length) return;
+          var pick = empty[Math.floor(Math.random() * empty.length)];
+          gBoard[pick] = Math.random() < 0.9 ? 2 : 4;
+        }
+        function gNewGame() {
+          gBoard = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          gScore = 0; gOver = false; gWon = false;
+          gSpawn(); gSpawn();
+          gRender();
+          try { g2048Grid.focus({ preventScroll: true }); } catch (e) { g2048Grid.focus(); }
+        }
+        function gSlide(line) {
+          var values = line.filter(function (value) { return value !== 0; });
+          var out = [], gained = 0;
+          for (var i = 0; i < values.length; i++) {
+            if (i + 1 < values.length && values[i] === values[i + 1]) {
+              var merged = values[i] * 2;
+              out.push(merged);
+              gained += merged;
+              i += 1;
+            } else {
+              out.push(values[i]);
+            }
+          }
+          while (out.length < 4) out.push(0);
+          return { line: out, gained: gained };
+        }
+        function gIndices(dir, fixed) {
+          var idx = [], k;
+          for (k = 0; k < 4; k++) {
+            if (dir === "left") idx.push(fixed * 4 + k);
+            else if (dir === "right") idx.push(fixed * 4 + (3 - k));
+            else if (dir === "up") idx.push(k * 4 + fixed);
+            else idx.push((3 - k) * 4 + fixed);
+          }
+          return idx;
+        }
+        function gIsOver() {
+          if (gBoard.indexOf(0) >= 0) return false;
+          for (var r = 0; r < 4; r++) {
+            for (var c = 0; c < 4; c++) {
+              var value = gBoard[r * 4 + c];
+              if (c < 3 && gBoard[r * 4 + c + 1] === value) return false;
+              if (r < 3 && gBoard[(r + 1) * 4 + c] === value) return false;
+            }
+          }
+          return true;
+        }
+        function gMove(dir) {
+          if (gOver || !gBoard.length) return;
+          var changed = false;
+          for (var i = 0; i < 4; i++) {
+            var idx = gIndices(dir, i);
+            var line = idx.map(function (n) { return gBoard[n]; });
+            var result = gSlide(line);
+            gScore += result.gained;
+            idx.forEach(function (n, j) {
+              if (gBoard[n] !== result.line[j]) changed = true;
+              gBoard[n] = result.line[j];
+            });
+          }
+          if (!changed) return;
+          if (gScore > gBest) { gBest = gScore; storeValue("portfolio-2048-best", String(gBest)); }
+          if (!gWon && gBoard.indexOf(2048) >= 0) { gWon = true; showToast("2048 reached! Keep going."); }
+          gSpawn();
+          if (gIsOver()) { gOver = true; showToast("2048 game over. Score: " + gScore); }
+          gRender();
+        }
+        g2048StartBtn.addEventListener("click", gNewGame);
+        document.querySelectorAll("#game-g2048 .g2048-controls button").forEach(function (btn) {
+          btn.addEventListener("click", function () { gMove(btn.getAttribute("data-dir")); });
+        });
+        g2048Grid.addEventListener("keydown", function (event) {
+          var map = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down", a: "left", d: "right", w: "up", s: "down", A: "left", D: "right", W: "up", S: "down" };
+          var dir = map[event.key];
+          if (dir) {
+            event.preventDefault();
+            gMove(dir);
+          }
+        });
+        gBoard = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        gRender();
+      }
+
+      /* ----- Breakout ----- */
+      var breakoutCanvas = document.getElementById("breakoutCanvas");
+      var breakoutStatus = document.getElementById("breakoutStatus");
+      var breakoutStartBtn = document.getElementById("breakoutStartBtn");
+      if (breakoutCanvas && breakoutStartBtn) {
+        var bCtx = breakoutCanvas.getContext("2d");
+        var BW = 320, BH = 400;
+        var bPaddle = { w: 64, h: 10, x: 128, y: BH - 18 };
+        var bBall = { x: 160, y: BH - 30, vx: 0, vy: 0, r: 7 };
+        var bBricks = [], bScore = 0, bLives = 3, bLevel = 1, bSpeed = 2.4;
+        var bServed = false, bRunning = false, bRaf = null, bKeys = {};
+        var bBrickRowColors = ["#8a6d1b", "#c9a227", "#e3c15a", "#c9a227", "#8a6d1b"];
+        function bSetStatus() {
+          if (breakoutStatus) breakoutStatus.textContent = "Score: " + bScore + " · Lives: " + bLives + " · Level: " + bLevel;
+        }
+        function bBuildBricks() {
+          bBricks = [];
+          var cols = 6, rows = 5, gap = 6, margin = 10, top = 42;
+          var w = (BW - margin * 2 - gap * (cols - 1)) / cols, h = 16;
+          for (var r = 0; r < rows; r++) {
+            for (var c = 0; c < cols; c++) {
+              bBricks.push({ x: margin + c * (w + gap), y: top + r * (h + gap), w: w, h: h, alive: true, color: bBrickRowColors[r] });
+            }
+          }
+        }
+        function bResetBall() {
+          bBall.x = bPaddle.x + bPaddle.w / 2;
+          bBall.y = bPaddle.y - bBall.r - 2;
+          bBall.vx = 0; bBall.vy = 0;
+          bServed = false;
+        }
+        function bDraw() {
+          bCtx.fillStyle = "#050505";
+          bCtx.fillRect(0, 0, BW, BH);
+          bBricks.forEach(function (brick) {
+            if (!brick.alive) return;
+            bCtx.fillStyle = brick.color;
+            bCtx.fillRect(brick.x, brick.y, brick.w, brick.h);
+          });
+          bCtx.fillStyle = "#c9a227";
+          bCtx.fillRect(bPaddle.x, bPaddle.y, bPaddle.w, bPaddle.h);
+          bCtx.fillStyle = "#f0d98c";
+          bCtx.beginPath();
+          bCtx.arc(bBall.x, bBall.y, bBall.r, 0, Math.PI * 2);
+          bCtx.fill();
+          if (bRunning && !bServed) {
+            bCtx.fillStyle = "rgba(242, 237, 227, 0.75)";
+            bCtx.font = "13px Georgia, serif";
+            bCtx.textAlign = "center";
+            bCtx.fillText("Click ya Space — ball launch karo", BW / 2, BH - 70);
+          }
+        }
+        function bStop(message) {
+          bRunning = false;
+          if (bRaf) { window.cancelAnimationFrame(bRaf); bRaf = null; }
+          breakoutStartBtn.textContent = "Start game";
+          if (message && breakoutStatus) breakoutStatus.textContent = message;
+        }
+        function bLoop() {
+          var panel = document.getElementById("game-breakout");
+          if (!panel || panel.hidden) { bRunning = false; return; }
+          if (bKeys.left) bPaddle.x -= 5;
+          if (bKeys.right) bPaddle.x += 5;
+          bPaddle.x = Math.max(0, Math.min(BW - bPaddle.w, bPaddle.x));
+          if (bServed) {
+            bBall.x += bBall.vx;
+            bBall.y += bBall.vy;
+            if (bBall.x - bBall.r < 0 || bBall.x + bBall.r > BW) bBall.vx = -bBall.vx;
+            if (bBall.y - bBall.r < 0) bBall.vy = -bBall.vy;
+            if (bBall.vy > 0 && bBall.y + bBall.r >= bPaddle.y && bBall.y + bBall.r <= bPaddle.y + bPaddle.h + 6 && bBall.x >= bPaddle.x - bBall.r && bBall.x <= bPaddle.x + bPaddle.w + bBall.r) {
+              var rel = (bBall.x - (bPaddle.x + bPaddle.w / 2)) / (bPaddle.w / 2);
+              bBall.vx = rel * 3.2;
+              bBall.vy = -Math.sqrt(Math.max(1.2, bSpeed * bSpeed - bBall.vx * bBall.vx));
+            }
+            for (var i = 0; i < bBricks.length; i++) {
+              var brick = bBricks[i];
+              if (!brick.alive) continue;
+              if (bBall.x + bBall.r > brick.x && bBall.x - bBall.r < brick.x + brick.w && bBall.y + bBall.r > brick.y && bBall.y - bBall.r < brick.y + brick.h) {
+                brick.alive = false;
+                bScore += 10;
+                bBall.vy = -bBall.vy;
+                bSetStatus();
+                break;
+              }
+            }
+            if (bBricks.every(function (brick) { return !brick.alive; })) {
+              bLevel += 1;
+              bSpeed = Math.min(4.2, bSpeed + 0.4);
+              bBuildBricks();
+              bResetBall();
+              bSetStatus();
+              showToast("Level clear! Level " + bLevel + " — click to launch.");
+            } else if (bBall.y - bBall.r > BH) {
+              bLives -= 1;
+              if (bLives <= 0) {
+                bDraw();
+                bStop("Game over — Score: " + bScore);
+                showToast("Breakout game over. Score: " + bScore);
+                return;
+              }
+              bResetBall();
+              bSetStatus();
+              showToast("Ball lost. Lives: " + bLives);
+            }
+          } else {
+            bBall.x = bPaddle.x + bPaddle.w / 2;
+            bBall.y = bPaddle.y - bBall.r - 2;
+          }
+          bDraw();
+          bRaf = window.requestAnimationFrame(bLoop);
+        }
+        function bLaunch() {
+          if (!bRunning || bServed) return;
+          bServed = true;
+          bBall.vx = Math.random() < 0.5 ? -1.7 : 1.7;
+          bBall.vy = -bSpeed;
+        }
+        function bStart() {
+          bScore = 0; bLives = 3; bLevel = 1; bSpeed = 2.4;
+          bPaddle.x = (BW - bPaddle.w) / 2;
+          bBuildBricks();
+          bResetBall();
+          bRunning = true;
+          breakoutStartBtn.textContent = "Restart";
+          bSetStatus();
+          bDraw();
+          if (bRaf) window.cancelAnimationFrame(bRaf);
+          bRaf = window.requestAnimationFrame(bLoop);
+          try { breakoutCanvas.focus({ preventScroll: true }); } catch (e) { breakoutCanvas.focus(); }
+        }
+        breakoutStartBtn.addEventListener("click", bStart);
+        breakoutCanvas.addEventListener("click", function () { bLaunch(); });
+        breakoutCanvas.addEventListener("pointermove", function (event) {
+          var rect = breakoutCanvas.getBoundingClientRect();
+          if (!rect.width) return;
+          var x = (event.clientX - rect.left) * (BW / rect.width);
+          bPaddle.x = Math.max(0, Math.min(BW - bPaddle.w, x - bPaddle.w / 2));
+          if (bRunning && !bServed) bDraw();
+        });
+        breakoutCanvas.addEventListener("keydown", function (event) {
+          if (event.key === "ArrowLeft") { bKeys.left = true; event.preventDefault(); }
+          else if (event.key === "ArrowRight") { bKeys.right = true; event.preventDefault(); }
+          else if (event.key === " ") { event.preventDefault(); bLaunch(); }
+        });
+        breakoutCanvas.addEventListener("keyup", function (event) {
+          if (event.key === "ArrowLeft") bKeys.left = false;
+          if (event.key === "ArrowRight") bKeys.right = false;
+        });
+        bBuildBricks();
+        bResetBall();
+        bSetStatus();
+        bDraw();
+      }
+
+      // Snake game (Achievements section)
+      // Games area: tab dabane par wahi game dikhao, dobara dabane par band (loops panel hidden par khud rukte hain)
+      var gameTabs = document.querySelectorAll(".game-tab");
+      var gamePanels = document.querySelectorAll(".game-panel");
+      if (gameTabs.length && gamePanels.length) {
+        gameTabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            var target = tab.getAttribute("data-game");
+            var wasOpen = tab.getAttribute("aria-pressed") === "true";
+            gameTabs.forEach(function (t) { t.setAttribute("aria-pressed", "false"); });
+            gamePanels.forEach(function (p) { p.hidden = true; });
+            if (!wasOpen) {
+              tab.setAttribute("aria-pressed", "true");
+              var panel = document.getElementById("game-" + target);
+              if (panel) panel.hidden = false;
+            }
+          });
+        });
+      }
+
+      var snakeCanvas = document.getElementById("snakeCanvas");
+      var snakeStatus = document.getElementById("snakeStatus");
+      var snakeStartBtn = document.getElementById("snakeStartBtn");
+      if (snakeCanvas && snakeStartBtn) {
+        var snakeCtx = snakeCanvas.getContext("2d");
+        var CELL = 20, GRID = 16;
+        var snake = [], snakeDir = { x: 1, y: 0 }, pendingDir = { x: 1, y: 0 };
+        var food = { x: 12, y: 8 }, snakeScore = 0, snakeTimer = null, snakeRunning = false;
+        function placeFood() {
+          while (true) {
+            var fx = Math.floor(Math.random() * GRID);
+            var fy = Math.floor(Math.random() * GRID);
+            var onSnake = snake.some(function (seg) { return seg.x === fx && seg.y === fy; });
+            if (!onSnake) { food = { x: fx, y: fy }; return; }
+          }
+        }
+        function drawSnake() {
+          snakeCtx.fillStyle = "#050505";
+          snakeCtx.fillRect(0, 0, 320, 320);
+          snakeCtx.strokeStyle = "rgba(201, 162, 39, 0.08)";
+          snakeCtx.lineWidth = 1;
+          for (var g = 1; g < GRID; g++) {
+            snakeCtx.beginPath(); snakeCtx.moveTo(g * CELL, 0); snakeCtx.lineTo(g * CELL, 320); snakeCtx.stroke();
+            snakeCtx.beginPath(); snakeCtx.moveTo(0, g * CELL); snakeCtx.lineTo(320, g * CELL); snakeCtx.stroke();
+          }
+          snakeCtx.save();
+          snakeCtx.translate(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2);
+          snakeCtx.rotate(Math.PI / 4);
+          snakeCtx.fillStyle = "#e3c15a";
+          snakeCtx.fillRect(-6, -6, 12, 12);
+          snakeCtx.restore();
+          snake.forEach(function (seg, i) {
+            snakeCtx.fillStyle = i === 0 ? "#e3c15a" : "#c9a227";
+            snakeCtx.fillRect(seg.x * CELL + 1.5, seg.y * CELL + 1.5, CELL - 3, CELL - 3);
+          });
+        }
+        function setSnakeStatus(text) { if (snakeStatus) snakeStatus.textContent = text; }
+        function stopSnake(message) {
+          snakeRunning = false;
+          if (snakeTimer) { clearInterval(snakeTimer); snakeTimer = null; }
+          snakeStartBtn.textContent = "Start game";
+          if (message) setSnakeStatus(message);
+        }
+        function stepSnake() {
+          var snakePanelEl = document.getElementById("game-snake");
+          if (document.hidden || (snakePanelEl && snakePanelEl.hidden)) { stopSnake(); return; }
+          snakeDir = pendingDir;
+          var head = { x: snake[0].x + snakeDir.x, y: snake[0].y + snakeDir.y };
+          var hitWall = head.x < 0 || head.y < 0 || head.x >= GRID || head.y >= GRID;
+          var hitSelf = snake.some(function (seg) { return seg.x === head.x && seg.y === head.y; });
+          if (hitWall || hitSelf) {
+            stopSnake("Game over — Score: " + snakeScore);
+            showToast("Game over. Score: " + snakeScore);
+            return;
+          }
+          snake.unshift(head);
+          if (head.x === food.x && head.y === food.y) {
+            snakeScore++;
+            setSnakeStatus("Score: " + snakeScore);
+            placeFood();
+          } else {
+            snake.pop();
+          }
+          drawSnake();
+        }
+        function startSnake() {
+          snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+          snakeDir = { x: 1, y: 0 };
+          pendingDir = { x: 1, y: 0 };
+          snakeScore = 0;
+          placeFood();
+          drawSnake();
+          setSnakeStatus("Score: 0");
+          if (snakeTimer) clearInterval(snakeTimer);
+          snakeTimer = setInterval(stepSnake, 140);
+          snakeRunning = true;
+          snakeStartBtn.textContent = "Restart";
+          try { snakeCanvas.focus({ preventScroll: true }); } catch (e) { snakeCanvas.focus(); }
+        }
+        function setSnakeDir(x, y) {
+          if (snakeDir.x === -x && snakeDir.y === -y) return;
+          pendingDir = { x: x, y: y };
+        }
+        snakeStartBtn.addEventListener("click", startSnake);
+        drawSnake();
+        snakeCanvas.addEventListener("keydown", function (event) {
+          var key = String(event.key || "").toLowerCase();
+          if (!snakeRunning && (key === " " || key === "enter")) { event.preventDefault(); startSnake(); return; }
+          if (!snakeRunning) return;
+          if (key === "arrowup" || key === "w") { event.preventDefault(); setSnakeDir(0, -1); }
+          else if (key === "arrowdown" || key === "s") { event.preventDefault(); setSnakeDir(0, 1); }
+          else if (key === "arrowleft" || key === "a") { event.preventDefault(); setSnakeDir(-1, 0); }
+          else if (key === "arrowright" || key === "d") { event.preventDefault(); setSnakeDir(1, 0); }
+        });
+        document.querySelectorAll(".snake-controls button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (!snakeRunning) return;
+            var dirName = btn.getAttribute("data-dir");
+            if (dirName === "up") setSnakeDir(0, -1);
+            else if (dirName === "down") setSnakeDir(0, 1);
+            else if (dirName === "left") setSnakeDir(-1, 0);
+            else if (dirName === "right") setSnakeDir(1, 0);
+          });
+        });
+      }
+
+      // Signature pad (guestbook)
+      var signatureCanvas = document.getElementById("signaturePad");
+      var hasSignature = false;
+      var sigCtx = signatureCanvas ? signatureCanvas.getContext("2d") : null;
+      if (signatureCanvas && sigCtx) {
+        var sigDrawing = false;
+        var lastPos = null;
+        sigCtx.strokeStyle = "#e3c15a";
+        sigCtx.lineWidth = 3;
+        sigCtx.lineCap = "round";
+        sigCtx.lineJoin = "round";
+        function sigPosition(e) {
+          var rect = signatureCanvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (signatureCanvas.width / rect.width),
+            y: (e.clientY - rect.top) * (signatureCanvas.height / rect.height)
+          };
+        }
+        signatureCanvas.addEventListener("pointerdown", function (e) {
+          sigDrawing = true;
+          hasSignature = true;
+          lastPos = sigPosition(e);
+          try { signatureCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        signatureCanvas.addEventListener("pointermove", function (e) {
+          if (!sigDrawing) return;
+          var pos = sigPosition(e);
+          sigCtx.beginPath();
+          sigCtx.moveTo(lastPos.x, lastPos.y);
+          sigCtx.lineTo(pos.x, pos.y);
+          sigCtx.stroke();
+          lastPos = pos;
+        });
+        ["pointerup", "pointercancel"].forEach(function (type) {
+          signatureCanvas.addEventListener(type, function () { sigDrawing = false; });
+        });
+      }
+      var clearSignatureBtn = document.getElementById("clearSignature");
+      if (clearSignatureBtn && signatureCanvas && sigCtx) {
+        clearSignatureBtn.addEventListener("click", function () {
+          sigCtx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+          hasSignature = false;
+        });
+      }
+      if (guestForm && signatureCanvas && sigCtx) {
+        guestForm.addEventListener("submit", function () {
+          sigCtx.clearRect(0, 0, signatureCanvas.width, signatureCanvas.height);
+          hasSignature = false;
+        });
+      }
+
+      // Mic dictation (contact + guestbook messages)
+      function setupMic(btnId, targetId) {
+        var btn = document.getElementById(btnId);
+        var target = document.getElementById(targetId);
+        if (!btn || !target) return;
+        var micRec = null;
+        btn.addEventListener("click", function () {
+          if (!SpeechRecognitionCap) { showToast("Voice typing is not supported in this browser."); return; }
+          if (micRec) {
+            try { micRec.stop(); } catch (e) {}
+            micRec = null;
+            btn.setAttribute("aria-pressed", "false");
+            return;
+          }
+          micRec = new SpeechRecognitionCap();
+          micRec.lang = "en-IN";
+          micRec.interimResults = false;
+          micRec.onresult = function (event) {
+            var said = event.results[0][0].transcript;
+            target.value = (target.value ? target.value.replace(/\s*$/, " ") : "") + said;
+            target.dispatchEvent(new Event("input", { bubbles: true }));
+          };
+          micRec.onend = function () { micRec = null; btn.setAttribute("aria-pressed", "false"); };
+          micRec.onerror = function () {
+            micRec = null;
+            btn.setAttribute("aria-pressed", "false");
+            showToast("Voice typing stopped.");
+          };
+          btn.setAttribute("aria-pressed", "true");
+          try { micRec.start(); showToast("Listening... speak now."); }
+          catch (e) { micRec = null; btn.setAttribute("aria-pressed", "false"); }
+        });
+      }
+      setupMic("micContact", "contactMessage");
+      setupMic("micGuest", "guestMessage");
+
+      // Share card PNG generator (canvas)
+      var shareCardBtn = document.getElementById("shareCardBtn");
+      if (shareCardBtn) {
+        shareCardBtn.addEventListener("click", function () {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var c = document.createElement("canvas");
+              c.width = 1200; c.height = 630;
+              var x = c.getContext("2d");
+              x.fillStyle = "#0a0a0a";
+              x.fillRect(0, 0, 1200, 630);
+              x.strokeStyle = "#c9a227"; x.lineWidth = 4;
+              x.strokeRect(26, 26, 1148, 578);
+              x.strokeStyle = "rgba(201, 162, 39, 0.45)"; x.lineWidth = 1;
+              x.strokeRect(42, 42, 1116, 546);
+              x.save();
+              x.beginPath(); x.arc(270, 315, 150, 0, Math.PI * 2); x.clip();
+              var side = Math.min(img.naturalWidth, img.naturalHeight);
+              x.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 120, 165, 300, 300);
+              x.restore();
+              x.strokeStyle = "#c9a227"; x.lineWidth = 3;
+              x.beginPath(); x.arc(270, 315, 150, 0, Math.PI * 2); x.stroke();
+              x.textBaseline = "middle";
+              x.fillStyle = "#e3c15a"; x.font = "italic 74px Georgia, serif";
+              x.fillText("Utkarsh", 500, 250);
+              x.fillStyle = "#f2ede3"; x.font = "34px Georgia, serif";
+              x.fillText("B.Tech CSE (AI & ML)", 500, 325);
+              x.fillStyle = "#b8b0a1"; x.font = "30px Georgia, serif";
+              x.fillText("PP Savani University, Surat", 500, 375);
+              x.fillStyle = "#c9a227"; x.font = "27px Georgia, serif";
+              x.fillText("Python · C/C++ · JavaScript · Java", 500, 445);
+              x.fillStyle = "#b8b0a1"; x.font = "24px Georgia, serif";
+              x.fillText("Goal: Become an AI engineer", 500, 495);
+              var a = document.createElement("a");
+              a.href = c.toDataURL("image/png");
+              a.download = "Utkarsh-share-card.png";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              showToast("Share card downloaded.");
+            } catch (e) {
+              showToast("Card could not be created here — try again on the live hosted site.");
+            }
+          };
+          img.onerror = function () { showToast("Photo load failed, card not created."); };
+          img.src = "website%20photo/utkarsh.jpg";
+        });
+      }
+
+      // Theme switch par smooth fade (capture pehle class lagata hai, phir theme badalta hai)
+      document.addEventListener("click", function (event) {
+        var t = event.target;
+        if (t && typeof t.closest === "function" && t.closest("#themeToggle")) {
+          document.documentElement.classList.add("theme-fading");
+          void document.documentElement.offsetWidth;
+          setTimeout(function () { document.documentElement.classList.remove("theme-fading"); }, 450);
+        }
+      }, true);
+
+      // Cursor ring label gallery/photo par
+      var cursorLabelEl = document.getElementById("cursorLabel");
+      if (cursorRing && cursorLabelEl) {
+        document.addEventListener("mouseover", function (e) {
+          var hot = e.target && typeof e.target.closest === "function" ? e.target.closest(".gallery-item, .photo-open-btn") : null;
+          cursorRing.classList.toggle("show-label", !!hot);
+          if (hot) cursorLabelEl.textContent = "View";
+        });
+      }
+
+      // Scroll velocity skew (marquee, giant name, bento tiles)
+      var lastScrollY = window.scrollY;
+      var skewTimer = null;
+      window.addEventListener("scroll", function () {
+        var currentY = window.scrollY;
+        if (!reduced) {
+          var diff = currentY - lastScrollY;
+          var deg = Math.max(-4, Math.min(4, diff * -0.06));
+          document.documentElement.style.setProperty("--skew", deg.toFixed(2) + "deg");
+          if (skewTimer) clearTimeout(skewTimer);
+          skewTimer = setTimeout(function () { document.documentElement.style.setProperty("--skew", "0deg"); }, 140);
+        }
+        lastScrollY = currentY;
+      }, { passive: true });
+
+      // Lightbox swipe (mobile): swipe ke baad wala click zoom toggle na kare
+      if (lightboxEl) {
+        var touchStartX = null;
+        var suppressLightboxClick = false;
+        lightboxEl.addEventListener("touchstart", function (e) {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        lightboxEl.addEventListener("touchend", function (e) {
+          if (touchStartX === null || galleryIndex < 0) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 42) {
+            if (dx < 0) showGalleryPhoto(galleryIndex + 1);
+            else showGalleryPhoto(galleryIndex - 1);
+            suppressLightboxClick = true;
+            setTimeout(function () { suppressLightboxClick = false; }, 450);
+          }
+          touchStartX = null;
+        }, { passive: true });
+        document.addEventListener("click", function (e) {
+          if (suppressLightboxClick && lightboxImg && e.target === lightboxImg) {
+            e.stopPropagation();
+            suppressLightboxClick = false;
+          }
+        }, true);
+      }
+
+      // Project bookmarks (localStorage)
+      var bookmarkBtns = document.querySelectorAll(".bookmark-btn");
+      var bookmarkCountEl = document.getElementById("bookmarkCount");
+      function loadBookmarks() {
+        try {
+          var raw = window.localStorage.getItem("portfolio-bookmarks");
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
+      function saveBookmarks(list) {
+        try { window.localStorage.setItem("portfolio-bookmarks", JSON.stringify(list)); } catch (e) {}
+      }
+      function renderBookmarks() {
+        var saved = loadBookmarks();
+        bookmarkBtns.forEach(function (btn) {
+          var name = btn.getAttribute("data-project");
+          var on = saved.indexOf(name) !== -1;
+          btn.setAttribute("aria-pressed", on ? "true" : "false");
+          btn.textContent = on ? "\u2605" : "\u2606";
+        });
+        if (bookmarkCountEl) bookmarkCountEl.textContent = (saved.length ? "\u2605 " : "\u2606 ") + saved.length;
+      }
+      bookmarkBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var name = btn.getAttribute("data-project");
+          var saved = loadBookmarks();
+          var idx = saved.indexOf(name);
+          if (idx === -1) {
+            saved.push(name);
+            showToast("Bookmarked " + name + ".");
+          } else {
+            saved.splice(idx, 1);
+            showToast("Bookmark removed from " + name + ".");
+          }
+          saveBookmarks(saved);
+          renderBookmarks();
+        });
+      });
+      renderBookmarks();
+
+      // Bento tiles drag-reorder (desktop, order save hota hai)
+      var bentoGrid = document.querySelector(".bento-grid");
+      if (bentoGrid && window.matchMedia("(pointer: fine)").matches) {
+        var bentoTiles = Array.prototype.slice.call(bentoGrid.querySelectorAll(".bento-tile"));
+        function tileName(tile, idx) {
+          if (tile.classList.contains("bento-photo-tile")) return "photo";
+          var h = tile.querySelector("h3");
+          return h ? h.textContent.trim().toLowerCase() : ("tile" + idx);
+        }
+        bentoTiles.forEach(function (tile, i) { tile.setAttribute("data-tile-name", tileName(tile, i)); });
+        try {
+          var savedOrder = JSON.parse(window.localStorage.getItem("portfolio-bento-order") || "null");
+          if (Array.isArray(savedOrder)) {
+            savedOrder.forEach(function (name) {
+              var found = null;
+              bentoTiles.forEach(function (t) { if (t.getAttribute("data-tile-name") === name) found = t; });
+              if (found) bentoGrid.appendChild(found);
+            });
+          }
+        } catch (e) {}
+        bentoGrid.classList.add("drag-enabled");
+        var draggingTile = null;
+        bentoTiles.forEach(function (tile) {
+          tile.draggable = true;
+          tile.addEventListener("dragstart", function (e) {
+            draggingTile = tile;
+            tile.classList.add("dragging");
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = "move";
+              try { e.dataTransfer.setData("text/plain", tile.getAttribute("data-tile-name") || ""); } catch (err) {}
+            }
+          });
+          tile.addEventListener("dragend", function () {
+            tile.classList.remove("dragging");
+            draggingTile = null;
+            var order = Array.prototype.slice.call(bentoGrid.querySelectorAll(".bento-tile")).map(function (t) { return t.getAttribute("data-tile-name"); });
+            try { window.localStorage.setItem("portfolio-bento-order", JSON.stringify(order)); } catch (err) {}
+          });
+          tile.addEventListener("dragover", function (e) {
+            e.preventDefault();
+            if (!draggingTile || draggingTile === tile) return;
+            var rect = tile.getBoundingClientRect();
+            if (e.clientX < rect.left + rect.width / 2) bentoGrid.insertBefore(draggingTile, tile);
+            else bentoGrid.insertBefore(draggingTile, tile.nextSibling);
+          });
+        });
+      }
+
+      // Har section me Copy link + Print section buttons
+      document.querySelectorAll("section.block").forEach(function (section) {
+        var head = section.querySelector(".section-head");
+        var id = section.id;
+        if (!head || !id) return;
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "head-action-btn";
+        copyBtn.textContent = "Copy link";
+        copyBtn.setAttribute("aria-label", "Copy link to " + id);
+        copyBtn.addEventListener("click", function () {
+          copyText(window.location.href.split("#")[0] + "#" + id, "Link copied.");
+        });
+        head.appendChild(copyBtn);
+        var printBtn = document.createElement("button");
+        printBtn.type = "button";
+        printBtn.className = "head-action-btn";
+        printBtn.textContent = "Print section";
+        printBtn.setAttribute("aria-label", "Print only this section");
+        printBtn.addEventListener("click", function () {
+          document.body.classList.add("printing-section");
+          section.classList.add("print-target");
+          window.print();
+        });
+        head.appendChild(printBtn);
+      });
+      window.addEventListener("afterprint", function () {
+        document.body.classList.remove("printing-section");
+        document.querySelectorAll(".print-target").forEach(function (el) { el.classList.remove("print-target"); });
+      });
+
+      // Screen density toggle (compact spacing, screen par hi)
+      var densityBtn = document.getElementById("densityToggle");
+      function applyDensity(on) {
+        document.body.classList.toggle("density-compact", on);
+        if (densityBtn) densityBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      if (densityBtn) {
+        densityBtn.addEventListener("click", function () {
+          var on = !document.body.classList.contains("density-compact");
+          applyDensity(on);
+          storeValue("portfolio-density", on ? "on" : "off");
+          showToast(on ? "Compact screen spacing on." : "Compact screen spacing off.");
+        });
+      }
+      if (readValue("portfolio-density") === "on") applyDensity(true);
+
+      // Font pairing switcher: Serif / Sans / Mono
+      var fontPairBtn = document.getElementById("fontPairToggle");
+      var fontPairs = [
+        { cls: "", label: "Fonts: Serif" },
+        { cls: "font-sans", label: "Fonts: Sans" },
+        { cls: "font-mono", label: "Fonts: Mono" }
+      ];
+      var fontPairIndex = 0;
+      function applyFontPair(idx, announce) {
+        fontPairIndex = ((idx % fontPairs.length) + fontPairs.length) % fontPairs.length;
+        document.body.classList.remove("font-sans", "font-mono");
+        if (fontPairs[fontPairIndex].cls) document.body.classList.add(fontPairs[fontPairIndex].cls);
+        if (fontPairBtn) fontPairBtn.textContent = fontPairs[fontPairIndex].label;
+        if (announce) {
+          storeValue("portfolio-fontpair", String(fontPairIndex));
+          showToast(fontPairs[fontPairIndex].label);
+        }
+      }
+      if (fontPairBtn) {
+        fontPairBtn.addEventListener("click", function () { applyFontPair(fontPairIndex + 1, true); });
+      }
+      var savedFontPair = parseInt(readValue("portfolio-fontpair") || "0", 10);
+      if (!isNaN(savedFontPair) && savedFontPair > 0) applyFontPair(savedFontPair, false);
+
+      // Audio slot: music.mp3 mile to player dikhao
+      var introAudio = document.getElementById("introAudio");
+      var audioWrap = document.getElementById("audioPlayerWrap");
+      if (introAudio && audioWrap) {
+        introAudio.addEventListener("loadedmetadata", function () { audioWrap.hidden = false; });
+        introAudio.addEventListener("error", function () { audioWrap.hidden = true; });
+      }
 
       // Gentle reveal on scroll (skill bars bhi isi se animate hote hain)
       if ("IntersectionObserver" in window && !reduced) {

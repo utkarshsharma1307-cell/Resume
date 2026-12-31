@@ -9,6 +9,10 @@
   <meta property="og:title" content="Utkarsh — Portfolio">
   <meta property="og:description" content="B.Tech CSE (AI &amp; ML) student at PP Savani University, Surat.">
   <meta property="og:image" content="website%20photo/utkarsh.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="website%20photo/utkarsh.jpg">
   <title>Utkarsh — Portfolio</title>
   <!-- Favicon: initial letter in a gold/black box. Initial "U." for Utkarsh. -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23c9a227' text-anchor='middle'%3EU.%3C/text%3E%3C/svg%3E">
@@ -307,6 +311,16 @@
       margin-top: 2rem;
     }
 
+    .more-actions { position: relative; }
+    .more-actions summary { list-style: none; cursor: pointer; }
+    .more-actions summary::-webkit-details-marker { display: none; }
+    .more-actions-menu {
+      position: absolute; left: 0; top: calc(100% + 0.5rem); z-index: 30;
+      display: flex; flex-direction: column; gap: 0.5rem; min-width: 230px;
+      background: var(--black-soft); border: 1px solid var(--line-soft); padding: 0.7rem;
+    }
+    .more-actions-menu .btn { text-align: left; }
+
     .btn {
       font-family: var(--serif);
       font-size: 0.95rem;
@@ -424,6 +438,7 @@
     }
 
     .project-name { font-size: clamp(1.15rem, 3vw, 1.5rem); }
+    .project-summary { flex: 1 1 100%; color: var(--muted); font-size: 0.92rem; margin: 0; }
     .project:hover .project-name { color: var(--gold-light); }
 
     .tag {
@@ -853,7 +868,7 @@
     .search-input:focus { border-color: var(--gold); outline: 1px solid var(--gold); outline-offset: 1px; }
 
     .project { display: block; }
-    .project-main { display: flex; align-items: baseline; gap: 1rem; }
+    .project-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1rem; }
     .project-main .project-name { flex: 1; }
     .project-toggle {
       flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
@@ -1254,35 +1269,37 @@
       .mobile-nav button.active { color: var(--gold-light); }
       body { padding-bottom: 54px; }
       .back-top { bottom: 4.6rem; }
-      .fab-wrap { bottom: 4.6rem; }
       section.block .section-head {
         position: sticky; top: var(--header-h, 120px); z-index: 5;
         background: var(--black); padding-block: 0.5rem;
       }
     }
 
-    .fab-wrap { position: fixed; left: 1.2rem; bottom: 1.2rem; z-index: 35; }
+    .fab-wrap { position: relative; z-index: 40; flex-shrink: 0; }
     .fab-main {
-      width: 52px; height: 52px; border-radius: 50%;
+      min-height: 36px; border-radius: 999px; padding: 0.45rem 0.95rem;
       border: 1px solid var(--gold); background: var(--black-soft); color: var(--gold-light);
-      font-family: var(--serif); font-size: 1.7rem; line-height: 1; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      font-family: var(--serif); font-size: 0.9rem; letter-spacing: 0.06em; line-height: 1; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem;
       transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
     }
     .fab-main:hover { background: var(--gold); color: var(--black); }
     .fab-main:focus-visible { outline: 1px solid var(--gold); outline-offset: 3px; }
-    .fab-wrap.open .fab-main { transform: rotate(45deg); }
+    .fab-plus { display: inline-block; font-size: 1.1rem; transition: transform 0.25s ease; }
+    .fab-wrap.open .fab-main { background: var(--gold); color: var(--black); }
+    .fab-wrap.open .fab-plus { transform: rotate(45deg); }
     .fab-actions {
-      position: absolute; left: 0; bottom: 64px; display: flex; flex-direction: column; gap: 0.5rem;
+      position: absolute; right: 0; top: calc(100% + 0.5rem); display: flex; flex-direction: column; gap: 0.25rem;
+      min-width: 190px; background: var(--black-soft); border: 1px solid var(--line-soft); padding: 0.6rem;
       opacity: 0; visibility: hidden; transform: translateY(8px);
-      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s; z-index: 40;
     }
     .fab-wrap.open .fab-actions { opacity: 1; visibility: visible; transform: none; transition: opacity 0.25s ease, transform 0.25s ease; }
     .fab-actions button {
-      background: var(--black-soft); border: 1px solid var(--line); color: var(--text);
-      border-radius: 999px; padding: 0.5rem 0.95rem; font-family: var(--serif); cursor: pointer; white-space: nowrap; text-align: left;
+      background: none; border: none; color: var(--gold-light);
+      padding: 0.5rem 0.4rem; font-family: var(--serif); font-size: 0.95rem; cursor: pointer; white-space: nowrap; text-align: left;
     }
-    .fab-actions button:hover { border-color: var(--gold); color: var(--gold-light); }
+    .fab-actions button:hover, .fab-actions button:focus-visible { color: var(--gold); text-decoration: underline; }
 
     .back-top { width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; background: var(--black-soft); }
     .top-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -1370,7 +1387,6 @@
     body.readable-font { letter-spacing: 0.01em; line-height: 1.8; }
     body.high-contrast { --muted: var(--text); --faint: color-mix(in srgb, var(--text) 72%, transparent); }
 
-    @media (max-width: 900px) { .fab-wrap { bottom: 4.6rem; } }
 
     @media print {
       .mobile-nav, .fab-wrap, .cursor-ring, .fact-ticker, .terminal { display: none !important; }
@@ -1620,6 +1636,32 @@
     .game-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem; }
     .game-controls button { min-width: 64px; min-height: 44px; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); border-radius: 999px; font-family: var(--serif); cursor: pointer; padding: 0.5rem 0.8rem; }
 
+    /* ---------- Added UI: socials, roadmap expand, cert tools, skill links, playground tools ---------- */
+    .socials { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    .socials a { text-decoration: none; display: inline-block; }
+    button.roadmap-toggle { font: inherit; text-align: left; background: var(--black-soft); cursor: pointer; }
+    .roadmap-toggle[aria-expanded="true"] { border-color: var(--gold); color: var(--gold-light); background: rgba(201, 162, 39, 0.08); }
+    .roadmap-panels { margin-top: 1rem; }
+    .roadmap-panel[hidden] { display: none; }
+    .roadmap-panel ul { list-style: none; }
+    .roadmap-panel li { padding: 0.4rem 0; border-bottom: 1px solid var(--line-soft); color: var(--muted); }
+    .roadmap-panel li:last-child { border-bottom: none; }
+    .cert-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .cert-tools .filters { margin: 0; }
+    .cert-card[hidden] { display: none !important; }
+    .cert-empty { color: var(--muted); font-style: italic; margin-bottom: 1rem; }
+    .skill-cert-link { cursor: pointer; border-radius: 6px; padding: 0.4rem 0.5rem; margin-left: -0.5rem; }
+    .skill-cert-link:hover, .skill-cert-link:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+    .skill-cert-link .skill-name::after { content: " \2192"; color: var(--gold); font-size: 0.85em; }
+    .typing-sentence { border: 1px solid var(--line-soft); background: var(--black-soft); padding: 0.9rem 1rem; color: var(--text); margin-bottom: 0.7rem; }
+    .typing-input { width: 100%; background: var(--black-soft); border: 1px solid var(--line-soft); color: var(--text); font-family: var(--serif); font-size: 1rem; padding: 0.8rem; }
+    .typing-input:disabled { opacity: 0.55; }
+    .reaction-box { width: 100%; min-height: 130px; border: 1px solid var(--gold); background: #3a2d10; color: var(--gold-light); font-family: var(--serif); font-size: 1.1rem; cursor: pointer; padding: 1rem; }
+    .reaction-box.ready { background: #1e4d2b; color: #d9f2e2; }
+    .reaction-box:disabled { cursor: default; opacity: 0.85; }
+    .pomodoro-time { font-size: 2.6rem; color: var(--gold-light); letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+    .pomodoro-btns { display: inline-flex; gap: 0.4rem; }
+
     .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 360px; }
     .memory-card { aspect-ratio: 1; font-size: 1.5rem; line-height: 1; background: var(--black-soft); border: 1px solid var(--line); color: var(--gold-light); cursor: pointer; font-family: var(--serif); }
     .memory-card .face { visibility: hidden; }
@@ -1711,13 +1753,16 @@
     .bookmark-count { color: var(--muted); font-size: 0.82rem; white-space: nowrap; }
 
     .head-action-btn {
-      background: none; border: 1px solid var(--line-soft); color: var(--muted); border-radius: 999px;
-      padding: 0.3rem 0.7rem; font-family: var(--serif); font-size: 0.78rem; cursor: pointer;
-      white-space: nowrap; opacity: 0.55; flex-shrink: 0;
+      background: none; border: none; color: var(--gold-light);
+      padding: 0.3rem 0.2rem; font-family: var(--serif); font-size: 0.85rem; cursor: pointer;
+      white-space: nowrap; opacity: 1; flex-shrink: 0;
     }
-    .head-action-btn:hover, .head-action-btn:focus-visible { opacity: 1; border-color: var(--gold); color: var(--gold-light); }
-    .section-head:hover .head-action-btn { opacity: 1; }
-    @media (hover: none) { .head-action-btn { opacity: 0.85; } }
+    .head-action-btn:hover, .head-action-btn:focus-visible { color: var(--gold); text-decoration: underline; }
+    @media (max-width: 900px) {
+      .more-actions { flex: 1 1 42%; }
+      .more-actions summary { text-align: center; }
+      .more-actions-menu .btn { flex: none; }
+    }
 
     @media screen {
       body.density-compact section.block { padding-block: 1.7rem; }
@@ -1754,6 +1799,74 @@
       body.printing-section section.block.print-target { display: block !important; }
       body.printing-section .bento-section, body.printing-section .gallery-section, body.printing-section .hero { display: none !important; }
     }
+
+    /* ---------- Responsive pass: all screens (final overrides) ---------- */
+    img, video, canvas, svg { max-width: 100%; }
+    .game-panel, .overlay-box, .tour-card { max-width: 100%; }
+
+    @media (min-width: 1600px) {
+      .wrap { width: min(1180px, calc(100% - 4rem)); }
+      .gallery-section { padding-left: max(2rem, calc((100vw - 1180px) / 2)); }
+      .hero h1 { font-size: clamp(3rem, 4.5vw, 4.2rem); }
+    }
+
+    @media (max-width: 1100px) {
+      .now-viewing { display: none; }
+      .nav { gap: 1rem; }
+    }
+
+    @media (max-width: 900px) {
+      .search-input, .palette-input, .contact-form input, .contact-form textarea,
+      .typing-input, .code-input, #certSearch { font-size: 16px; }
+      .nav-controls { flex-wrap: wrap; }
+      .cert-tools .search-wrap { flex: 1 1 220px; max-width: none; min-width: 0; }
+      .more-actions-menu { min-width: min(230px, 80vw); }
+      .pomodoro-time { font-size: clamp(2rem, 8vw, 2.6rem); }
+      .typing-sentence { overflow-wrap: break-word; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { width: 100%; flex-wrap: wrap; }
+      .fab-wrap { margin-left: auto; }
+      .fab-actions { left: 0; right: auto; min-width: min(190px, 70vw); }
+      .hero-actions .more-actions { flex: 1 1 42%; }
+      .more-actions summary { display: block; text-align: center; }
+      .section-head { flex-wrap: wrap; }
+      .section-head::after { min-width: 2.5rem; }
+      .cert-nav { width: 44px; height: 44px; flex-shrink: 0; }
+      .cert-tools { flex-direction: column; align-items: stretch; }
+      .cert-filters { display: flex; flex-wrap: wrap; }
+      .socials .btn { flex: 1 1 30%; text-align: center; }
+      .games-tabs .game-tab { flex: 1 1 40%; }
+      .game-panel { width: 100%; }
+      .palette-box, .overlay-box { width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .socials .btn { flex: 1 1 100%; }
+      .hero-actions .more-actions { flex: 1 1 100%; }
+      .more-actions-menu { position: static; min-width: 0; margin-top: 0.5rem; }
+      .more-actions-menu .btn { flex: none; width: 100%; }
+      .lang-grid { grid-template-columns: 1fr 1fr; }
+      .stats-row .stat-num { font-size: 1.35rem; }
+      .fab-main { font-size: 0.85rem; padding: 0.45rem 0.75rem; }
+      .typing-input, .reaction-box { font-size: 16px; }
+    }
+
+    @media (max-width: 360px) {
+      .lang-grid { grid-template-columns: 1fr; }
+      .roadmap-item { flex-basis: 85%; }
+      .pomodoro-time { font-size: 2rem; }
+      .cert-nav { width: 44px; height: 44px; }
+      .hero-actions .btn { padding: 0.65rem 0.6rem; }
+      .section-intro { max-width: none; }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .hero-actions .btn { flex: 1 1 30%; text-align: center; }
+      .hero-actions .more-actions { flex: 1 1 30%; }
+      .more-actions summary { display: block; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -1776,6 +1889,14 @@
           <button class="font-btn" id="customizeToggle" type="button" aria-expanded="false" aria-controls="customizePanel" aria-label="Open customize panel" title="Customize look and feel">&#9881; Customize</button>
           <span class="conn-pill" id="connectionPill" hidden>Offline</span>
           <span class="bookmark-count" id="bookmarkCount" title="Bookmarked projects">&#9734; 0</span>
+          <div class="fab-wrap" id="fabWrap">
+            <div class="fab-actions" id="fabActions">
+              <button type="button" id="fabShare">&#128279; Share</button>
+              <button type="button" id="fabCopy">&#10697; Copy bio</button>
+              <button type="button" id="fabPrint">&#128424; Print / PDF</button>
+            </div>
+            <button class="fab-main" id="fabToggle" type="button" aria-expanded="false" aria-controls="fabActions" aria-label="Quick actions"><span class="fab-plus" aria-hidden="true">+</span> Quick actions</button>
+          </div>
         </li>
       </ul>
     </div>
@@ -1882,25 +2003,37 @@
         </div>
 
         <p class="intro">
-          Hi, I&rsquo;m Utkarsh from Surat, a B.Tech CSE (AI &amp; ML) student at PP Savani
-          University. I enjoy coding and building projects, and my goal is to become an
-          AI engineer.
+          I am a B.Tech CSE (AI &amp; ML) student at PP Savani University in Surat. I enjoy
+          coding and building projects, with a goal of becoming an AI engineer.
         </p>
         <p class="intro more">
           I&rsquo;m currently learning Python, C/C++, JavaScript and Java. Outside of
           coding, I like gaming, music and sports.
         </p>
 
+        <div class="socials">
+          <a class="btn btn-outline btn-small" href="https://github.com/utkarshsharma1307-cell" target="_blank" rel="noopener" aria-label="GitHub profile of Utkarsh">GitHub &#8599;</a>
+          <!-- TODO: replace href="#" with real LinkedIn profile URL -->
+          <a class="btn btn-outline btn-small" href="#" title="TODO: add LinkedIn URL" aria-label="LinkedIn profile (TODO: add URL)">LinkedIn &#8599; (TODO)</a>
+          <!-- TODO: replace href="#" with real email, e.g. mailto:you@example.com -->
+          <a class="btn btn-outline btn-small" href="#" title="TODO: add email address" aria-label="Email Utkarsh (TODO: add email)">&#9993; Email (TODO)</a>
+        </div>
+
         <div class="rule" aria-hidden="true"></div>
 
         <div class="hero-actions">
           <button class="btn btn-gold" data-scroll-to="projects" type="button">View my projects</button>
           <button class="btn btn-outline" id="downloadResumeBtn" type="button">Download R&eacute;sum&eacute; (PDF)</button>
-          <button class="btn btn-outline" id="compactToggle" type="button" aria-pressed="false" title="Printing ke liye compact layout on/off karo">Compact print view</button>
-          <button class="btn btn-outline" id="copyBioBtn" type="button">Copy bio</button>
-          <button class="btn btn-outline" id="shareBtn" type="button">Share</button>
-          <button class="btn btn-outline" id="listenBtn" type="button" aria-pressed="false">Listen intro</button>
-          <button class="btn btn-outline" id="shareCardBtn" type="button">Share card (PNG)</button>
+          <details class="more-actions">
+            <summary class="btn btn-outline" aria-label="More actions">More actions &#9662;</summary>
+            <div class="more-actions-menu">
+              <button class="btn btn-outline" id="compactToggle" type="button" aria-pressed="false" title="Printing ke liye compact layout on/off karo">Compact print view</button>
+              <button class="btn btn-outline" id="copyBioBtn" type="button">Copy bio</button>
+              <button class="btn btn-outline" id="shareBtn" type="button">Share</button>
+              <button class="btn btn-outline" id="listenBtn" type="button" aria-pressed="false">Listen to intro</button>
+              <button class="btn btn-outline" id="shareCardBtn" type="button">Share profile card</button>
+            </div>
+          </details>
         </div>
 
         <div class="stats-row" id="statsRow">
@@ -1929,14 +2062,14 @@
         <h2>At a glance</h2>
       </div>
       <div class="bento-grid">
-        <div class="bento-tile bento-photo-tile">
-          <img class="bento-photo" src="website%20photo/utkarsh.jpg" alt="Profile photo of Utkarsh">
-          <p class="bento-name">Utkarsh</p>
-          <p class="bento-sub">B.Tech CSE (AI &amp; ML) &middot; Surat</p>
+        <div class="bento-tile">
+          <h3>Current focus</h3>
+          <p>Building projects and learning AI &amp; ML</p>
+          <p class="bento-sub">Based in Surat</p>
         </div>
         <div class="bento-tile">
           <h3>Skills</h3>
-          <p>Coding &middot; Office / Typing<br>Communication &middot; Teamwork</p>
+          <p>Coding &middot; Technical Writing<br>Communication &middot; Teamwork</p>
           <p class="bento-sub">All Intermediate</p>
         </div>
         <div class="bento-tile">
@@ -1976,6 +2109,7 @@
           <input class="search-input" id="projectSearch" type="search" placeholder="Search projects..." autocomplete="off">
         </label>
         <button class="btn btn-outline btn-small" id="viewToggle" type="button" aria-pressed="false">Grid view</button>
+        <button class="btn btn-outline btn-small" id="bookmarkedToggle" type="button" aria-pressed="false">&#9734; Bookmarked only</button>
       </div>
       <p class="filter-status" id="projectCount" aria-live="polite"></p>
 
@@ -1984,6 +2118,7 @@
           <div class="project-thumb" hidden><img src="website%20photo/burger_plus.png" alt="Screenshot of burger_plus project"></div>
           <div class="project-main">
             <span class="project-name">burger_plus</span>
+            <p class="project-summary">TODO: Add a one-line description of this web design project.</p>
             <span class="tag">Web design</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-1" aria-label="Show details of burger_plus">+</button>
             <button class="bookmark-btn" type="button" data-project="burger_plus" aria-pressed="false" aria-label="Bookmark burger_plus">&#9734;</button>
@@ -1993,29 +2128,31 @@
             <p class="detail-note">Detailed description coming soon.</p>
           </div>
         </li>
-        <li class="project" data-tag="Coding programs">
+        <li class="project" data-tag="Software">
           <div class="project-thumb" hidden><img src="website%20photo/vistora.png" alt="Screenshot of vistora project"></div>
           <div class="project-main">
             <span class="project-name">vistora</span>
-            <span class="tag">Coding programs</span>
+            <p class="project-summary">TODO: Add a one-line description of this software project.</p>
+            <span class="tag">Software</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-2" aria-label="Show details of vistora">+</button>
             <button class="bookmark-btn" type="button" data-project="vistora" aria-pressed="false" aria-label="Bookmark vistora">&#9734;</button>
           </div>
           <div class="project-detail" id="project-detail-2" hidden>
-            <p><span class="detail-label">Type:</span> Coding programs</p>
+            <p><span class="detail-label">Type:</span> Software</p>
             <p class="detail-note">Detailed description coming soon.</p>
           </div>
         </li>
-        <li class="project" data-tag="Team project">
+        <li class="project" data-tag="Team projects">
           <div class="project-thumb" hidden><img src="website%20photo/AgriSmart.png" alt="Screenshot of AgriSmart project"></div>
           <div class="project-main">
             <span class="project-name">AgriSmart</span>
-            <span class="tag">Team project</span>
+            <p class="project-summary">TODO: Add a one-line description of this project.</p>
+            <span class="tag">Team projects</span>
             <button class="project-toggle" type="button" aria-expanded="false" aria-controls="project-detail-3" aria-label="Show details of AgriSmart">+</button>
             <button class="bookmark-btn" type="button" data-project="AgriSmart" aria-pressed="false" aria-label="Bookmark AgriSmart">&#9734;</button>
           </div>
           <div class="project-detail" id="project-detail-3" hidden>
-            <p><span class="detail-label">Type:</span> Team project</p>
+            <p><span class="detail-label">Type:</span> Team projects</p>
             <p class="detail-note">Detailed description coming soon.</p>
           </div>
         </li>
@@ -2040,9 +2177,10 @@
         <span class="section-num">02</span>
         <h2 id="skills-title">Skills</h2>
       </div>
+      <p class="section-intro">Tip: click a skill to jump to related certificates.</p>
 
       <!-- Level badalne ke liye: aria-valuenow aur --level ka % badlo -->
-      <div class="skill-row">
+      <div class="skill-row skill-cert-link" tabindex="0" role="button" data-cert-search="Python" title="Show related certificates" aria-label="Coding: show related certificates">
         <div class="skill-top">
           <span class="skill-name">Coding</span>
           <span class="skill-level">Intermediate</span>
@@ -2052,17 +2190,17 @@
         </div>
       </div>
 
-      <div class="skill-row">
+      <div class="skill-row skill-cert-link" tabindex="0" role="button" data-cert-search="Writing" title="Show related certificates" aria-label="Technical Writing: show related certificates">
         <div class="skill-top">
-          <span class="skill-name">Office / Typing</span>
+          <span class="skill-name">Technical Writing</span>
           <span class="skill-level">Intermediate</span>
         </div>
-        <div class="bar" role="progressbar" aria-label="Office / Typing level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+        <div class="bar" role="progressbar" aria-label="Technical Writing level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
           <div class="skill-fill" style="--level:60%"></div>
         </div>
       </div>
 
-      <div class="skill-row">
+      <div class="skill-row skill-cert-link" tabindex="0" role="button" data-cert-search="Prompt" title="Show related certificates" aria-label="Communication: show related certificates">
         <div class="skill-top">
           <span class="skill-name">Communication</span>
           <span class="skill-level">Intermediate</span>
@@ -2072,7 +2210,7 @@
         </div>
       </div>
 
-      <div class="skill-row">
+      <div class="skill-row skill-cert-link" tabindex="0" role="button" data-cert-search="Git" title="Show related certificates" aria-label="Teamwork: show related certificates">
         <div class="skill-top">
           <span class="skill-name">Teamwork</span>
           <span class="skill-level">Intermediate</span>
@@ -2099,10 +2237,28 @@
       </div>
 
       <div class="roadmap" aria-label="Study roadmap, year by year">
-        <div class="roadmap-item"><span class="roadmap-year">2025 &ndash; 26</span><span>Year 1</span></div>
-        <div class="roadmap-item"><span class="roadmap-year">2026 &ndash; 27</span><span>Year 2</span></div>
-        <div class="roadmap-item"><span class="roadmap-year">2027 &ndash; 28</span><span>Year 3</span></div>
-        <div class="roadmap-item"><span class="roadmap-year">2028 &ndash; 29</span><span>Year 4</span></div>
+        <button class="roadmap-item roadmap-toggle" type="button" data-roadmap-panel="roadmap-year1" aria-expanded="false" aria-controls="roadmap-year1"><span class="roadmap-year">2025 &ndash; 26</span><span>Year 1</span></button>
+        <button class="roadmap-item roadmap-toggle" type="button" data-roadmap-panel="roadmap-year2" aria-expanded="false" aria-controls="roadmap-year2"><span class="roadmap-year">2026 &ndash; 27</span><span>Year 2</span></button>
+        <button class="roadmap-item roadmap-toggle" type="button" data-roadmap-panel="roadmap-year3" aria-expanded="false" aria-controls="roadmap-year3"><span class="roadmap-year">2027 &ndash; 28</span><span>Year 3</span></button>
+        <button class="roadmap-item roadmap-toggle" type="button" data-roadmap-panel="roadmap-year4" aria-expanded="false" aria-controls="roadmap-year4"><span class="roadmap-year">2028 &ndash; 29</span><span>Year 4</span></button>
+      </div>
+      <div class="roadmap-panels">
+        <div class="roadmap-panel panel" id="roadmap-year1" hidden>
+          <h3>Year 1 focus areas</h3>
+          <ul><li>Programming foundations: Python, C/C++</li><li>Web basics: HTML, CSS, JavaScript</li><li>Building small projects to learn by doing</li></ul>
+        </div>
+        <div class="roadmap-panel panel" id="roadmap-year2" hidden>
+          <h3>Year 2 focus areas</h3>
+          <ul><li>JavaScript projects and responsive websites</li><li>Git &amp; GitHub workflow</li><li>Java basics alongside web development</li></ul>
+        </div>
+        <div class="roadmap-panel panel" id="roadmap-year3" hidden>
+          <h3>Year 3 focus areas</h3>
+          <ul><li>Data analysis and visualisation with Python</li><li>Machine learning fundamentals</li><li>AI tools and prompt engineering</li></ul>
+        </div>
+        <div class="roadmap-panel panel" id="roadmap-year4" hidden>
+          <h3>Year 4 focus areas</h3>
+          <ul><li>Team projects and portfolio polishing</li><li>Internship / placement preparation</li><li>Capstone project in AI &amp; ML</li></ul>
+        </div>
       </div>
     </section>
 
@@ -2115,9 +2271,9 @@
       <div class="timeline">
         <div class="timeline-item">
           <p class="years">Student</p>
-          <p class="role">No professional experience yet</p>
+          <p class="role">Aspiring Software Engineer</p>
           <p class="company">B.Tech CSE (AI &amp; ML) student &mdash; PP Savani University</p>
-          <p class="desc">I am currently studying, so I do not have professional experience yet. This section will be updated when I complete an internship or freelance work.</p>
+          <p class="desc">Building projects including burger_plus, vistora and AgriSmart, and completing certificates from Google and IBM through Coursera.</p>
         </div>
       </div>
     </section>
@@ -2129,10 +2285,18 @@
         <h2 id="achievements-title">Achievements</h2>
       </div>
       <ul class="simple-list">
-        <li><span>Coming soon</span></li>
+        <li><span>Academic highlights and project awards in progress.</span></li>
       </ul>
+    </section>
+
+    <!-- Playground: interactive mini-games -->
+    <section class="block wrap reveal" id="playground" aria-labelledby="playground-title">
+      <div class="section-head">
+        <span class="section-num">&#9670;</span>
+        <h2 id="playground-title">Playground</h2>
+      </div>
       <div class="games-area">
-        <p class="section-intro">Games &mdash; koi ek game chuno, khelo, dobara dabane par band ho jayegi.</p>
+        <p class="section-intro">Select a mini-game to play. Click again to close.</p>
         <div class="games-tabs" role="group" aria-label="Choose a game">
           <button class="btn btn-outline btn-small game-tab" type="button" data-game="snake" aria-pressed="false">Snake</button>
           <button class="btn btn-outline btn-small game-tab" type="button" data-game="memory" aria-pressed="false">Memory Match</button>
@@ -2140,6 +2304,9 @@
           <button class="btn btn-outline btn-small game-tab" type="button" data-game="flappy" aria-pressed="false">Flappy Bird</button>
           <button class="btn btn-outline btn-small game-tab" type="button" data-game="g2048" aria-pressed="false">2048</button>
           <button class="btn btn-outline btn-small game-tab" type="button" data-game="breakout" aria-pressed="false">Breakout</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="typing" aria-pressed="false">Typing Test</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="reaction" aria-pressed="false">Reaction</button>
+          <button class="btn btn-outline btn-small game-tab" type="button" data-game="pomodoro" aria-pressed="false">Pomodoro</button>
         </div>
 
         <div class="game-panel" id="game-snake" hidden>
@@ -2212,6 +2379,41 @@
           <canvas class="game-canvas" id="breakoutCanvas" width="320" height="400" tabindex="0" aria-label="Breakout game. Move mouse, touch or left and right arrow keys. Press Space or click to launch the ball."></canvas>
           <p class="game-hint">Mouse / touch / Left-Right keys se paddle ghumao. Ball launch: Space ya click.</p>
         </div>
+
+        <div class="game-panel" id="game-typing" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="typingStatus">Type the sentence below exactly as shown.</p>
+            <button class="btn btn-outline btn-small" id="typingStartBtn" type="button">Start / Restart</button>
+          </div>
+          <p class="typing-sentence" id="typingSentence">I am a B.Tech CSE student at PP Savani University in Surat.</p>
+          <textarea class="typing-input" id="typingInput" rows="3" placeholder="Start typing here..." aria-label="Typing test input" disabled></textarea>
+          <p class="game-score" id="typingResult" aria-live="polite"></p>
+        </div>
+
+        <div class="game-panel" id="game-reaction" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="reactionStatus">Click Start, wait for green, then click the box as fast as you can.</p>
+            <button class="btn btn-outline btn-small" id="reactionStartBtn" type="button">Start</button>
+          </div>
+          <button class="reaction-box" id="reactionBox" type="button" aria-label="Reaction test box">Wait for green&hellip;</button>
+          <p class="game-score" id="reactionResult" aria-live="polite"></p>
+        </div>
+
+        <div class="game-panel" id="game-pomodoro" hidden>
+          <div class="game-head-row">
+            <p class="game-status" id="pomodoroStatus">Focus timer: pick 25 or 5 minutes, then Start.</p>
+            <span class="pomodoro-btns">
+              <button class="btn btn-outline btn-small pomodoro-mode" type="button" data-minutes="25" aria-pressed="true">25 min</button>
+              <button class="btn btn-outline btn-small pomodoro-mode" type="button" data-minutes="5" aria-pressed="false">5 min</button>
+            </span>
+          </div>
+          <p class="pomodoro-time" id="pomodoroTime">25:00</p>
+          <div class="game-controls">
+            <button class="btn btn-gold btn-small" id="pomodoroToggleBtn" type="button">Start</button>
+            <button class="btn btn-outline btn-small" id="pomodoroResetBtn" type="button">Reset</button>
+          </div>
+          <p class="game-score" id="pomodoroResult" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -2221,7 +2423,19 @@
         <span class="section-num">06</span>
         <h2 id="certifications-title">Certifications</h2>
       </div>
-      <p class="section-intro">14 certificates from Google and IBM, completed through Coursera. Arrows, dots ya swipe se browse karo &mdash; thumbnail click par bada preview khulta hai, View certificate se original PDF.</p>
+      <p class="section-intro">14 certificates from Google and IBM, completed through Coursera. Browse using the arrows, dots, or swipe. Select a thumbnail to preview, or choose View certificate to open the original PDF.</p>
+      <div class="cert-tools">
+        <label class="search-wrap">
+          <span class="sr-only">Search certificates by title or issuer</span>
+          <input class="search-input" id="certSearch" type="search" placeholder="Search certificates..." autocomplete="off">
+        </label>
+        <div class="filters cert-filters" id="certFilters" role="group" aria-label="Filter certificates by issuer">
+          <button class="filter-btn active" type="button" data-issuer="all" aria-pressed="true">All issuers</button>
+          <button class="filter-btn" type="button" data-issuer="Google" aria-pressed="false">Google</button>
+          <button class="filter-btn" type="button" data-issuer="IBM" aria-pressed="false">IBM</button>
+        </div>
+      </div>
+      <p class="cert-empty" id="certEmpty" hidden>No certificates match your search.</p>
       <div class="cert-carousel">
         <button class="cert-nav" id="certPrev" type="button" aria-label="Previous certificates">&#8249;</button>
         <div class="cert-viewport">
@@ -2231,7 +2445,7 @@
           <div class="cert-body">
             <span class="cert-title">Google AI Essentials</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Specialization &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-ai-essentials.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-ai-essentials.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/specialization/QKTTI8C8NDVN" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2239,7 +2453,7 @@
           <div class="cert-body">
             <span class="cert-title">Google Prompting Essentials</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Specialization &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-prompting-essentials.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-prompting-essentials.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/specialization/FQ9LP9LNTOPF" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2247,7 +2461,7 @@
           <div class="cert-body">
             <span class="cert-title">Design Prompts for Everyday Work Tasks</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-design-prompts-for-everyday-work-tasks.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-design-prompts-for-everyday-work-tasks.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/SGXQ9L57D24R" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2255,7 +2469,7 @@
           <div class="cert-body">
             <span class="cert-title">Discover the Art of Prompting</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-discover-the-art-of-prompting.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-discover-the-art-of-prompting.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/3WFN92FJ8WEI" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2263,7 +2477,7 @@
           <div class="cert-body">
             <span class="cert-title">Introduction to AI</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-introduction-to-ai.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-introduction-to-ai.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/QJTV1A33Y0VG" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2271,7 +2485,7 @@
           <div class="cert-body">
             <span class="cert-title">Maximize Productivity with AI Tools</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-maximize-productivity-with-ai-tools.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-maximize-productivity-with-ai-tools.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/ODPIV6373QJR" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2279,7 +2493,7 @@
           <div class="cert-body">
             <span class="cert-title">Speed Up Data Analysis and Presentation Building</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-speed-up-data-analysis-and-presentation-building.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-speed-up-data-analysis-and-presentation-building.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/EJSVUEYWAPTA" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2287,7 +2501,7 @@
           <div class="cert-body">
             <span class="cert-title">Start Writing Prompts like a Pro</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-start-writing-prompts-like-a-pro.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-start-writing-prompts-like-a-pro.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/SYBSN0GL5DNB" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2295,7 +2509,7 @@
           <div class="cert-body">
             <span class="cert-title">Stay Ahead of the AI Curve</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-stay-ahead-of-the-ai-curve.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-stay-ahead-of-the-ai-curve.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/H0I6DHH0XWGM" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2303,7 +2517,7 @@
           <div class="cert-body">
             <span class="cert-title">Use AI as a Creative or Expert Partner</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">26 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-as-a-creative-or-expert-partner.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-as-a-creative-or-expert-partner.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/8CQWDM8KMZZR" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2311,7 +2525,7 @@
           <div class="cert-body">
             <span class="cert-title">Use AI Responsibly</span>
             <span class="cert-meta"><span class="cert-issuer">Google</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">27 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-responsibly.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/google-use-ai-responsibly.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/U0SXAXMAB2BW" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2319,7 +2533,7 @@
           <div class="cert-body">
             <span class="cert-title">Data Visualization with Python</span>
             <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">17 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-data-visualization-with-python.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-data-visualization-with-python.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/AHIYPMJBDP07" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2327,7 +2541,7 @@
           <div class="cert-body">
             <span class="cert-title">Getting Started with Git and GitHub</span>
             <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">20 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-getting-started-with-git-and-github.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-getting-started-with-git-and-github.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/UNSWY493Q37N" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
         <li class="cert-card">
@@ -2335,7 +2549,7 @@
           <div class="cert-body">
             <span class="cert-title">Introduction to HTML, CSS, &amp; JavaScript</span>
             <span class="cert-meta"><span class="cert-issuer">IBM</span><span class="cert-type">Course &middot; Coursera</span><span class="cert-date">12 Aug 2026</span></span>
-            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-introduction-to-html-css-and-javascript.pdf" target="_blank" rel="noopener">View certificate</a></span>
+            <span class="cert-actions"><a class="btn btn-gold btn-small" href="certificates/ibm-introduction-to-html-css-and-javascript.pdf" target="_blank" rel="noopener">View certificate</a><a class="btn btn-outline btn-small" href="https://coursera.org/verify/4VGOP5BMXNGR" target="_blank" rel="noopener">Verify &#8599;</a></span>
           </div>
         </li>
       </ul>
@@ -2369,10 +2583,12 @@
         <li class="lang-card">
           <span class="lang-native">ਪੰਜਾਬੀ</span>
           <span class="lang-name">Punjabi</span>
+          <span class="lang-level">Conversational</span>
         </li>
         <li class="lang-card">
           <span class="lang-native">ગુજરાતી</span>
           <span class="lang-name">Gujarati</span>
+          <span class="lang-level">Conversational</span>
         </li>
       </ul>
 
@@ -2496,7 +2712,7 @@
         </div>
         <div class="playground">
           <div class="form-row">
-            <label for="codeInput">Try JavaScript &mdash; likho aur Run dabao</label>
+            <label for="codeInput">Try JavaScript: edit the code and click Run</label>
             <textarea id="codeInput" class="code-input" rows="4" spellcheck="false">console.log("Hello from Utkarsh!");
 console.log(2 + 3);</textarea>
           </div>
@@ -2519,7 +2735,7 @@ console.log(2 + 3);</textarea>
       <form id="contactForm" class="contact-form" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" novalidate>
         <div class="form-row">
           <label for="contactName">Your name</label>
-          <input id="contactName" name="name" type="text" placeholder="Your name" required autocomplete="name">
+          <input id="contactName" name="name" type="text" placeholder="e.g. Jane Doe" required autocomplete="name">
         </div>
         <div class="form-row">
           <label for="contactEmail">Your email</label>
@@ -2528,11 +2744,10 @@ console.log(2 + 3);</textarea>
         <div class="form-row">
           <label for="contactMessage">Message</label>
           <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message..." required></textarea>
-          <button class="btn btn-outline btn-small mic-btn" id="micContact" type="button" aria-pressed="false">Mic likhwao</button>
+          <button class="btn btn-outline btn-small mic-btn" id="micContact" type="button" aria-pressed="false">Dictate message</button>
         </div>
         <button class="btn btn-gold" type="submit">Send message</button>
         <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">Note: This form sends via Formspree &mdash; add your form ID (YOUR_FORM_ID) to start receiving messages.</p>
         <button class="btn btn-outline" id="vcardBtn" type="button">Download contact card (.vcf)</button>
       </form>
     </section>
@@ -2547,12 +2762,12 @@ console.log(2 + 3);</textarea>
       <form id="guestbookForm" class="contact-form" novalidate>
         <div class="form-row">
           <label for="guestName">Your name</label>
-          <input id="guestName" type="text" placeholder="Your name" required autocomplete="name">
+          <input id="guestName" type="text" placeholder="e.g. Jane Doe" required autocomplete="name">
         </div>
         <div class="form-row">
           <label for="guestMessage">Message</label>
           <textarea id="guestMessage" rows="3" placeholder="Write a short message..." required></textarea>
-          <button class="btn btn-outline btn-small mic-btn" id="micGuest" type="button" aria-pressed="false">Mic likhwao</button>
+          <button class="btn btn-outline btn-small mic-btn" id="micGuest" type="button" aria-pressed="false">Dictate message</button>
         </div>
         <div class="form-row">
           <label for="signaturePad">Signature (optional)</label>
@@ -2653,15 +2868,6 @@ console.log(2 + 3);</textarea>
     </div>
   </div>
 
-  <div class="fab-wrap" id="fabWrap">
-    <div class="fab-actions" id="fabActions">
-      <button type="button" id="fabShare">Share</button>
-      <button type="button" id="fabCopy">Copy bio</button>
-      <button type="button" id="fabPrint">Print / PDF</button>
-    </div>
-    <button class="fab-main" id="fabToggle" type="button" aria-expanded="false" aria-controls="fabActions" aria-label="Quick actions">+</button>
-  </div>
-
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
 
   <button class="back-top" id="backToTop" type="button" aria-label="Back to top">
@@ -2745,22 +2951,36 @@ console.log(2 + 3);</textarea>
 
       function updateCount(visible) {
         if (projectCount) {
-          projectCount.textContent = "Showing " + visible + " of " + projects.length + " project(s)";
+          projectCount.textContent = "Showing " + visible + " of " + projects.length + " projects";
         }
       }
 
+      var bookmarksOnly = false;
       function applyProjectFilter() {
         var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        var savedMarks = (typeof loadBookmarks === "function") ? loadBookmarks() : [];
         var visible = 0;
         projects.forEach(function (project) {
           var tagOk = currentFilter === "all" || project.getAttribute("data-tag") === currentFilter;
+          var bmBtn = project.querySelector(".bookmark-btn");
+          var markOk = !bookmarksOnly || (bmBtn && savedMarks.indexOf(bmBtn.getAttribute("data-project")) !== -1);
           var nameEl = project.querySelector(".project-name");
           var text = nameEl ? nameEl.textContent.toLowerCase() : "";
-          var show = tagOk && (!query || text.indexOf(query) !== -1);
+          var show = tagOk && markOk && (!query || text.indexOf(query) !== -1);
           project.classList.toggle("is-hidden", !show);
           if (show) visible++;
         });
         updateCount(visible);
+      }
+
+      var bookmarkedToggleBtn = document.getElementById("bookmarkedToggle");
+      if (bookmarkedToggleBtn) {
+        bookmarkedToggleBtn.addEventListener("click", function () {
+          bookmarksOnly = !bookmarksOnly;
+          bookmarkedToggleBtn.setAttribute("aria-pressed", bookmarksOnly ? "true" : "false");
+          bookmarkedToggleBtn.innerHTML = (bookmarksOnly ? "&#9733;" : "&#9734;") + " Bookmarked only";
+          applyProjectFilter();
+        });
       }
 
       if (filterWrap) {
@@ -3263,7 +3483,7 @@ console.log(2 + 3);</textarea>
         });
       }
 
-      // Listen intro (text-to-speech)
+      // Listen to intro (text-to-speech)
       var listenBtn = document.getElementById("listenBtn");
       if (listenBtn) {
         listenBtn.addEventListener("click", function () {
@@ -3271,7 +3491,7 @@ console.log(2 + 3);</textarea>
           if (window.speechSynthesis.speaking) {
             window.speechSynthesis.cancel();
             listenBtn.setAttribute("aria-pressed", "false");
-            listenBtn.textContent = "Listen intro";
+            listenBtn.textContent = "Listen to intro";
             return;
           }
           var parts = [];
@@ -3280,7 +3500,7 @@ console.log(2 + 3);</textarea>
           utterance.rate = 1;
           utterance.onend = function () {
             listenBtn.setAttribute("aria-pressed", "false");
-            listenBtn.textContent = "Listen intro";
+            listenBtn.textContent = "Listen to intro";
           };
           listenBtn.setAttribute("aria-pressed", "true");
           listenBtn.textContent = "Stop";
@@ -3392,8 +3612,7 @@ console.log(2 + 3);</textarea>
         "B.Tech CSE (AI & ML)",
         "PP Savani University, Surat",
         "Learning Python, C/C++, JavaScript & Java",
-        "Goal: Become an AI engineer",
-        "Coding · Gaming · Music · Sports"
+        "Interests: Coding · Gaming · Music · Sports"
       ];
       var factIndex = 0;
       if (factEl && !reduced) {
@@ -3449,7 +3668,7 @@ console.log(2 + 3);</textarea>
         if (fabWrap) fabWrap.classList.toggle("open", open);
         if (fabToggle) {
           fabToggle.setAttribute("aria-expanded", open ? "true" : "false");
-          fabToggle.textContent = open ? "×" : "+";
+          fabToggle.innerHTML = open ? '<span class="fab-plus" aria-hidden="true">×</span> Quick actions' : '<span class="fab-plus" aria-hidden="true">+</span> Quick actions';
         }
       }
       if (fabToggle) {
@@ -3643,40 +3862,100 @@ console.log(2 + 3);</textarea>
           if (window.matchMedia("(max-width: 900px)").matches) return 2;
           return 3;
         }
+        var certSearchInput = document.getElementById("certSearch");
+        var certFiltersWrap = document.getElementById("certFilters");
+        var certEmptyEl = document.getElementById("certEmpty");
+        var currentCertIssuer = "all";
+        function certVisibleCards() {
+          return Array.prototype.filter.call(certCards, function (card) { return !card.hidden; });
+        }
         function certMaxIndex() {
-          return Math.max(0, certCards.length - certVisibleCount());
+          return Math.max(0, certVisibleCards().length - certVisibleCount());
+        }
+        var certPage = 0;
+        function certPageCount() {
+          return Math.max(1, Math.ceil(certVisibleCards().length / certVisibleCount()));
+        }
+        function certPageStart(page) {
+          return Math.min(page * certVisibleCount(), certMaxIndex());
         }
         function certRenderDots() {
           if (!certDotsEl) return;
           certDotsEl.innerHTML = "";
-          var pages = certMaxIndex() + 1;
+          var visLen = certVisibleCards().length;
+          var pages = certPageCount();
           for (var i = 0; i < pages; i++) {
             var dot = document.createElement("button");
             dot.type = "button";
-            dot.className = "cert-dot" + (i === certIndex ? " active" : "");
-            dot.setAttribute("aria-label", "Go to certificates " + (i + 1) + " to " + Math.min(certCards.length, i + certVisibleCount()));
+            dot.className = "cert-dot" + (i === certPage ? " active" : "");
+            var start = certPageStart(i);
+            dot.setAttribute("aria-label", "Go to certificates " + (start + 1) + " to " + Math.min(visLen, start + certVisibleCount()));
             (function (page) {
               dot.addEventListener("click", function () { certGoTo(page); });
             })(i);
             certDotsEl.appendChild(dot);
           }
         }
-        function certGoTo(index) {
-          certIndex = Math.max(0, Math.min(index, certMaxIndex()));
-          var firstCard = certCards[0];
+        function certGoTo(page) {
+          var vis = certVisibleCards();
+          certPage = Math.max(0, Math.min(page, certPageCount() - 1));
+          certIndex = certPageStart(certPage);
+          var firstCard = vis[0] || certCards[0];
           var gapPx = parseFloat(window.getComputedStyle(certTrack).gap) || 0;
           var step = firstCard ? firstCard.getBoundingClientRect().width + gapPx : 0;
           certTrack.style.transform = "translateX(" + (-certIndex * step) + "px)";
-          if (certPrevBtn) certPrevBtn.disabled = certIndex <= 0;
-          if (certNextBtn) certNextBtn.disabled = certIndex >= certMaxIndex();
+          if (certEmptyEl) certEmptyEl.hidden = vis.length > 0;
+          if (certPrevBtn) certPrevBtn.disabled = certPage <= 0 || vis.length === 0;
+          if (certNextBtn) certNextBtn.disabled = certPage >= certPageCount() - 1 || vis.length === 0;
           if (certPositionEl) {
-            var end = Math.min(certCards.length, certIndex + certVisibleCount());
-            certPositionEl.textContent = (certIndex + 1) + "–" + end + " of " + certCards.length;
+            if (vis.length === 0) {
+              certPositionEl.textContent = "0 of 0";
+            } else {
+              var end = Math.min(vis.length, certIndex + certVisibleCount());
+              certPositionEl.textContent = (certIndex + 1) + "–" + end + " of " + vis.length;
+            }
           }
           certRenderDots();
         }
-        if (certPrevBtn) certPrevBtn.addEventListener("click", function () { certGoTo(certIndex - 1); });
-        if (certNextBtn) certNextBtn.addEventListener("click", function () { certGoTo(certIndex + 1); });
+        function applyCertFilter() {
+          var query = certSearchInput ? certSearchInput.value.trim().toLowerCase() : "";
+          Array.prototype.forEach.call(certCards, function (card) {
+            var issuerEl = card.querySelector(".cert-issuer");
+            var issuerOk = currentCertIssuer === "all" || (issuerEl && issuerEl.textContent.trim() === currentCertIssuer);
+            var show = issuerOk && (!query || card.textContent.toLowerCase().indexOf(query) !== -1);
+            card.hidden = !show;
+          });
+          certGoTo(0);
+        }
+        if (certSearchInput) certSearchInput.addEventListener("input", applyCertFilter);
+        if (certFiltersWrap) {
+          certFiltersWrap.addEventListener("click", function (event) {
+            var btn = event.target.closest(".filter-btn");
+            if (!btn) return;
+            certFiltersWrap.querySelectorAll(".filter-btn").forEach(function (b) {
+              b.classList.remove("active");
+              b.setAttribute("aria-pressed", "false");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
+            currentCertIssuer = btn.getAttribute("data-issuer");
+            applyCertFilter();
+          });
+        }
+        window.applyCertificateFilter = function (query, issuer) {
+          if (certSearchInput) certSearchInput.value = query || "";
+          currentCertIssuer = issuer || "all";
+          if (certFiltersWrap) {
+            certFiltersWrap.querySelectorAll(".filter-btn").forEach(function (b) {
+              var on = b.getAttribute("data-issuer") === currentCertIssuer;
+              b.classList.toggle("active", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+          }
+          applyCertFilter();
+        };
+        if (certPrevBtn) certPrevBtn.addEventListener("click", function () { certGoTo(certPage - 1); });
+        if (certNextBtn) certNextBtn.addEventListener("click", function () { certGoTo(certPage + 1); });
         var certTouchStartX = null;
         certTrack.addEventListener("touchstart", function (event) {
           certTouchStartX = event.changedTouches[0].clientX;
@@ -3686,11 +3965,27 @@ console.log(2 + 3);</textarea>
           var dx = event.changedTouches[0].clientX - certTouchStartX;
           certTouchStartX = null;
           if (Math.abs(dx) < 40) return;
-          certGoTo(certIndex + (dx < 0 ? 1 : -1));
+          certGoTo(certPage + (dx < 0 ? 1 : -1));
         }, { passive: true });
-        window.addEventListener("resize", function () { certGoTo(certIndex); });
+        window.addEventListener("resize", function () { certGoTo(certPage); });
         certGoTo(0);
       }
+
+      // Skill row click/Enter: related certificates dikha kar wahan scroll karo
+      document.querySelectorAll(".skill-cert-link").forEach(function (row) {
+        function showRelatedCerts() {
+          var q = row.getAttribute("data-cert-search") || "";
+          if (typeof window.applyCertificateFilter === "function") {
+            window.applyCertificateFilter(q, "all");
+          }
+          goTo("certifications");
+          showToast("Showing certificates related to " + row.querySelector(".skill-name").textContent.trim() + ".");
+        }
+        row.addEventListener("click", showRelatedCerts);
+        row.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); showRelatedCerts(); }
+        });
+      });
 
       // Guestbook (localStorage, sirf isi browser me save)
       var guestForm = document.getElementById("guestbookForm");
@@ -3779,6 +4074,19 @@ console.log(2 + 3);</textarea>
         });
       }
       renderGuests();
+
+      // Education roadmap: year dabane par uska panel khule/band ho
+      document.querySelectorAll(".roadmap-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var panel = document.getElementById(btn.getAttribute("data-roadmap-panel"));
+          if (!panel) return;
+          var willOpen = panel.hidden;
+          document.querySelectorAll(".roadmap-panel").forEach(function (p) { p.hidden = true; });
+          document.querySelectorAll(".roadmap-toggle").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+          panel.hidden = !willOpen;
+          btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+        });
+      });
 
       // Intro paragraphs: word-by-word reveal
       if (!reduced) {
@@ -3910,7 +4218,7 @@ console.log(2 + 3);</textarea>
         { sel: "#compactToggle", en: "Compact print view", hi: "कॉम्पैक्ट प्रिंट व्यू" },
         { sel: "#copyBioBtn", en: "Copy bio", hi: "बायो कॉपी करें" },
         { sel: "#shareBtn", en: "Share", hi: "शेयर करें" },
-        { sel: "#listenBtn", en: "Listen intro", hi: "परिचय सुनें" },
+        { sel: "#listenBtn", en: "Listen to intro", hi: "परिचय सुनें" },
         { sel: "#vcardBtn", en: "Download contact card (.vcf)", hi: "संपर्क कार्ड डाउनलोड करें (.vcf)" },
         { sel: "#helpBtn", en: "? Keyboard shortcuts", hi: "? कीबोर्ड शॉर्टकट्स" },
         { sel: "#readableToggle", en: "Readable font", hi: "पठनीय फ़ॉन्ट" },
@@ -3924,56 +4232,128 @@ console.log(2 + 3);</textarea>
         { sel: 'label[for="contactMessage"]', en: "Message", hi: "संदेश" },
         { sel: 'label[for="guestName"]', en: "Your name", hi: "आपका नाम" },
         { sel: 'label[for="guestMessage"]', en: "Message", hi: "संदेश" },
-        { sel: "#contactName", en: "Your name", hi: "आपका नाम", attr: "placeholder" },
+        { sel: "#contactName", en: "e.g. Jane Doe", hi: "आपका नाम", attr: "placeholder" },
         { sel: "#contactMessage", en: "Write your message...", hi: "अपना संदेश लिखें...", attr: "placeholder" },
-        { sel: "#guestName", en: "Your name", hi: "आपका नाम", attr: "placeholder" },
+        { sel: "#guestName", en: "e.g. Jane Doe", hi: "आपका नाम", attr: "placeholder" },
         { sel: "#guestMessage", en: "Write a short message...", hi: "छोटा संदेश लिखें...", attr: "placeholder" }
       ];
+      var translationsGuPa = {
+        "#projects-title": { gu: "પ્રોજેક્ટ્સ", pa: "ਪ੍ਰੋਜੈਕਟਸ" },
+        "#skills-title": { gu: "કૌશલ્ય", pa: "ਹੁਨਰ" },
+        "#education-title": { gu: "શિક્ષણ", pa: "ਸਿੱਖਿਆ" },
+        "#experience-title": { gu: "અનુભવ", pa: "ਅਨੁਭਵ" },
+        "#achievements-title": { gu: "સિદ્ધિઓ", pa: "ਪ੍ਰਾਪਤੀਆਂ" },
+        "#certifications-title": { gu: "પ્રમાણપત્રો", pa: "ਸਰਟੀਫਿਕੇਟ" },
+        "#languages-title": { gu: "ભાષાઓ અને શોખ", pa: "ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਸ਼ੌਕ" },
+        "#learning-title": { gu: "હાલ શીખી રહ્યો છું", pa: "ਹੁਣ ਸਿੱਖ ਰਿਹਾ ਹਾਂ" },
+        "#contact-title": { gu: "સંપર્ક", pa: "ਸੰਪਰਕ" },
+        "#guestbook-title": { gu: "ગેસ્ટબુક", pa: "ਗੈਸਟਬੁੱਕ" },
+        ".bento-section h2": { gu: "એક નજરમાં", pa: "ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ" },
+        ".gallery-section h2": { gu: "ગેલેરી", pa: "ਗੈਲਰੀ" },
+        "#downloadResumeBtn": { gu: "રેઝ્યૂમે ડાઉનલોડ કરો (PDF)", pa: "ਰੈਜ਼ਿਊਮੇ ਡਾਊਨਲੋਡ ਕਰੋ (PDF)" },
+        "#miniDownloadBtn": { gu: "રેઝ્યૂમે ડાઉનલોડ કરો", pa: "ਰੈਜ਼ਿਊਮੇ ਡਾਊਨਲੋਡ ਕਰੋ" },
+        "#sidebarDownload": { gu: "રેઝ્યૂમે ડાઉનલોડ કરો", pa: "ਰੈਜ਼ਿਊਮੇ ਡਾਊਨਲੋਡ ਕਰੋ" },
+        "#compactToggle": { gu: "કોમ્પેક્ટ પ્રિન્ટ વ્યૂ", pa: "ਕੰਪੈਕਟ ਪ੍ਰਿੰਟ ਵਿਊ" },
+        "#copyBioBtn": { gu: "બાયો કોપી કરો", pa: "ਬਾਇਓ ਕਾਪੀ ਕਰੋ" },
+        "#shareBtn": { gu: "શેર કરો", pa: "ਸਾਂਝਾ ਕਰੋ" },
+        "#listenBtn": { gu: "પરિચય સાંભળો", pa: "ਜਾਣ-ਪਛਾਣ ਸੁਣੋ" },
+        "#vcardBtn": { gu: "સંપર્ક કાર્ડ ડાઉનલોડ કરો (.vcf)", pa: "ਸੰਪਰਕ ਕਾਰਡ ਡਾਊਨਲੋਡ ਕਰੋ (.vcf)" },
+        "#helpBtn": { gu: "? કીબોર્ડ શોર્ટકટ", pa: "? ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ" },
+        "#readableToggle": { gu: "વાંચનીય ફોન્ટ", pa: "ਪੜ੍ਹਨਯੋਗ ਫੌਂਟ" },
+        "#contrastToggle": { gu: "ઉચ્ચ કોન્ટ્રાસ્ટ", pa: "ਉੱਚ ਕੰਟਰਾਸਟ" },
+        "#sidebarToggle": { gu: "સાઇડબાર", pa: "ਸਾਈਡਬਾਰ" },
+        "#zenToggle": { gu: "ઝેન", pa: "ਜ਼ੈਨ" },
+        '#contactForm button[type="submit"]': { gu: "સંદેશ મોકલો", pa: "ਸੁਨੇਹਾ ਭੇਜੋ" },
+        '#guestbookForm button[type="submit"]': { gu: "ગેસ્ટબુક પર સહી કરો", pa: "ਗੈਸਟਬੁੱਕ 'ਤੇ ਦਸਤਖ਼ਤ ਕਰੋ" },
+        'label[for="contactName"]': { gu: "તમારું નામ", pa: "ਤੁਹਾਡਾ ਨਾਮ" },
+        'label[for="contactEmail"]': { gu: "તમારો ઈમેઈલ", pa: "ਤੁਹਾਡੀ ਈਮੇਲ" },
+        'label[for="contactMessage"]': { gu: "સંદેશ", pa: "ਸੁਨੇਹਾ" },
+        'label[for="guestName"]': { gu: "તમારું નામ", pa: "ਤੁਹਾਡਾ ਨਾਮ" },
+        'label[for="guestMessage"]': { gu: "સંદેશ", pa: "ਸੁਨੇਹਾ" },
+        "#contactName": { gu: "દા.ત. Jane Doe", pa: "ਉਦਾਹਰਨ Jane Doe" },
+        "#contactMessage": { gu: "તમારો સંદેશ લખો...", pa: "ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ..." },
+        "#guestName": { gu: "દા.ત. Jane Doe", pa: "ਉਦਾਹਰਨ Jane Doe" },
+        "#guestMessage": { gu: "ટૂંકો સંદેશ લખો...", pa: "ਛੋਟਾ ਸੁਨੇਹਾ ਲਿਖੋ..." }
+      };
       var navWords = { "Projects": "प्रोजेक्ट्स", "Skills": "कौशल", "Education": "शिक्षा", "Experience": "अनुभव", "Achievements": "उपलब्धियाँ", "Certifications": "प्रमाणपत्र", "Contact": "संपर्क", "Guestbook": "अतिथि पुस्तिका", "Home": "होम" };
-      function reverseNavWord(hiText) {
-        for (var k in navWords) { if (navWords[k] === hiText) return k; }
+      var navWordsGu = { "Projects": "પ્રોજેક્ટ્સ", "Skills": "કૌશલ્ય", "Education": "શિક્ષણ", "Experience": "અનુભવ", "Achievements": "સિદ્ધિઓ", "Certifications": "પ્રમાણપત્રો", "Contact": "સંપર્ક", "Guestbook": "ગેસ્ટબુક", "Home": "હોમ" };
+      var navWordsPa = { "Projects": "ਪ੍ਰੋਜੈਕਟਸ", "Skills": "ਹੁਨਰ", "Education": "ਸਿੱਖਿਆ", "Experience": "ਅਨੁਭਵ", "Achievements": "ਪ੍ਰਾਪਤੀਆਂ", "Certifications": "ਸਰਟੀਫਿਕੇਟ", "Contact": "ਸੰਪਰਕ", "Guestbook": "ਗੈਸਟਬੁੱਕ", "Home": "ਹੋਮ" };
+      var langNames = { en: "English", hi: "हिंदी", gu: "ગુજરાતી", pa: "ਪੰਜਾਬੀ" };
+      var langOrder = ["en", "hi", "gu", "pa"];
+      var currentLang = "en";
+      function nextLang(cur) {
+        var idx = langOrder.indexOf(cur);
+        return langOrder[(idx + 1) % langOrder.length];
+      }
+      function reverseNavWord(anyText) {
+        var maps = [navWords, navWordsGu, navWordsPa];
+        for (var m = 0; m < maps.length; m++) {
+          for (var k in maps[m]) { if (maps[m][k] === anyText) return k; }
+        }
         return null;
       }
+      function navWordFor(enWord, lang) {
+        if (lang === "hi") return navWords[enWord];
+        if (lang === "gu") return navWordsGu[enWord];
+        if (lang === "pa") return navWordsPa[enWord];
+        return enWord;
+      }
       function applyLang(lang) {
-        var hindi = lang === "hi";
+        currentLang = lang;
         translations.forEach(function (tr) {
           var el = document.querySelector(tr.sel);
           if (!el) return;
           if (tr.sel === "#listenBtn" && window.speechSynthesis && window.speechSynthesis.speaking) return;
-          var value = hindi ? tr.hi : tr.en;
+          var value;
+          if (lang === "hi") value = tr.hi;
+          else if (lang === "gu" || lang === "pa") {
+            var gp = translationsGuPa[tr.sel];
+            value = (gp && gp[lang]) || tr.en;
+          } else value = tr.en;
           if (tr.attr) el.setAttribute(tr.attr, value);
           else el.textContent = value;
         });
         var panelsH3 = document.querySelectorAll(".panel h3");
-        if (panelsH3[0]) panelsH3[0].textContent = hindi ? "भाषाएँ" : "Languages";
-        if (panelsH3[1]) panelsH3[1].textContent = hindi ? "शौक" : "Hobbies";
+        var langHeadings = {
+          hi: ["भाषाएँ", "शौक"],
+          gu: ["ભાષાઓ", "શોખ"],
+          pa: ["ਭਾਸ਼ਾਵਾਂ", "ਸ਼ੌਕ"]
+        };
+        if (panelsH3[0]) panelsH3[0].textContent = langHeadings[lang] ? langHeadings[lang][0] : "Languages";
+        if (panelsH3[1]) panelsH3[1].textContent = langHeadings[lang] ? langHeadings[lang][1] : "Hobbies";
         document.querySelectorAll(".nav-btn, .mobile-nav button, .side-dot span, .sidebar-nav button").forEach(function (el) {
           for (var i = 0; i < el.childNodes.length; i++) {
             var node = el.childNodes[i];
             if (node.nodeType !== 3) continue;
             var current = node.nodeValue.trim();
-            if (hindi && navWords[current]) node.nodeValue = navWords[current];
-            else if (!hindi && reverseNavWord(current)) node.nodeValue = reverseNavWord(current);
+            var enWord = navWords[current] ? current : reverseNavWord(current);
+            if (enWord) node.nodeValue = navWordFor(enWord, lang);
           }
         });
+        document.documentElement.lang = lang === "en" ? "en" : lang;
         if (langToggleBtn) {
-          langToggleBtn.textContent = hindi ? "English" : "हिंदी";
-          langToggleBtn.setAttribute("aria-pressed", hindi ? "true" : "false");
-          langToggleBtn.setAttribute("aria-label", hindi ? "Switch UI language to English" : "Switch UI language to Hindi");
+          var nxt = nextLang(lang);
+          langToggleBtn.textContent = langNames[nxt];
+          langToggleBtn.setAttribute("aria-pressed", lang !== "en" ? "true" : "false");
+          langToggleBtn.setAttribute("aria-label", "Switch UI language to " + langNames[nxt]);
         }
       }
       if (langToggleBtn) {
         langToggleBtn.addEventListener("click", function () {
-          var hindi = !document.body.classList.contains("lang-hi");
-          document.body.classList.toggle("lang-hi", hindi);
-          applyLang(hindi ? "hi" : "en");
-          storeValue("portfolio-lang", hindi ? "hi" : "en");
-          showToast(hindi ? "भाषा: हिंदी" : "Language: English");
+          var next = nextLang(currentLang);
+          document.body.classList.remove("lang-hi", "lang-gu", "lang-pa");
+          if (next !== "en") document.body.classList.add("lang-" + next);
+          applyLang(next);
+          storeValue("portfolio-lang", next);
+          showToast("Language: " + langNames[next]);
         });
       }
-      if (readValue("portfolio-lang") === "hi") {
-        document.body.classList.add("lang-hi");
-        applyLang("hi");
+      var savedLang = readValue("portfolio-lang");
+      if (savedLang && langOrder.indexOf(savedLang) !== -1 && savedLang !== "en") {
+        document.body.classList.add("lang-" + savedLang);
+        applyLang(savedLang);
+      } else {
+        applyLang("en");
       }
 
       // Online/offline pill
@@ -4306,7 +4686,7 @@ console.log(2 + 3);</textarea>
       var tourSteps = [
         { id: "top", title: "Welcome", text: "This is Utkarsh's portfolio — B.Tech CSE (AI & ML) student at PP Savani University, Surat." },
         { id: "projects", title: "Projects", text: "burger_plus, vistora and AgriSmart. Use the filter or search above, and tap + on any project for its details." },
-        { id: "skills", title: "Skills", text: "Coding, Office / Typing, Communication and Teamwork — all at Intermediate level." },
+        { id: "skills", title: "Skills", text: "Coding, Technical Writing, Communication and Teamwork — all at Intermediate level." },
         { id: "education", title: "Education", text: "B.Tech CSE (AI & ML), PP Savani University, Surat, 2025 – 2029." },
         { id: "learning", title: "Currently Learning", text: "Python, C/C++, JavaScript and Java — try the live JavaScript playground here." },
         { id: "contact", title: "Contact", text: "Send a message with the form, or download the contact card (.vcf)." },
@@ -5077,6 +5457,160 @@ console.log(2 + 3);</textarea>
         });
       }
 
+      // Playground tools: Typing Test
+      (function () {
+        var input = document.getElementById("typingInput");
+        var startBtn = document.getElementById("typingStartBtn");
+        var sentenceEl = document.getElementById("typingSentence");
+        var resultEl = document.getElementById("typingResult");
+        var statusEl = document.getElementById("typingStatus");
+        if (!input || !startBtn || !sentenceEl) return;
+        var startAt = null, tickTimer = null;
+        function stopTick() { if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } }
+        startBtn.addEventListener("click", function () {
+          stopTick();
+          input.disabled = false;
+          input.value = "";
+          resultEl.textContent = "";
+          startAt = Date.now();
+          statusEl.textContent = "Type the sentence exactly as shown. Time: 0.0s";
+          tickTimer = setInterval(function () {
+            statusEl.textContent = "Type the sentence exactly as shown. Time: " + ((Date.now() - startAt) / 1000).toFixed(1) + "s";
+          }, 200);
+          input.focus();
+        });
+        input.addEventListener("input", function () {
+          if (!startAt) return;
+          var target = sentenceEl.textContent.trim();
+          if (input.value.trim() === target) {
+            stopTick();
+            var secs = (Date.now() - startAt) / 1000;
+            var words = target.split(/\s+/).length;
+            var wpm = Math.round(words / (secs / 60));
+            resultEl.textContent = "Done in " + secs.toFixed(1) + "s \u00B7 " + wpm + " WPM \u00B7 100% accuracy";
+            statusEl.textContent = "Finished! Click Start / Restart to try again.";
+            input.disabled = true;
+            startAt = null;
+          }
+        });
+      })();
+
+      // Playground tools: Reaction time
+      (function () {
+        var box = document.getElementById("reactionBox");
+        var startBtn = document.getElementById("reactionStartBtn");
+        var statusEl = document.getElementById("reactionStatus");
+        var resultEl = document.getElementById("reactionResult");
+        if (!box || !startBtn) return;
+        var waitTimer = null, readyAt = 0, waiting = false;
+        function resetBox(msg) {
+          if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+          waiting = false;
+          box.classList.remove("ready");
+          box.disabled = true;
+          box.textContent = "Wait for green\u2026";
+          if (msg) statusEl.textContent = msg;
+        }
+        startBtn.addEventListener("click", function () {
+          resetBox("Wait for green\u2026 then click the box as fast as you can.");
+          resultEl.textContent = "";
+          waiting = true;
+          waitTimer = setTimeout(function () {
+            waiting = false;
+            readyAt = Date.now();
+            box.classList.add("ready");
+            box.disabled = false;
+            box.textContent = "Click now!";
+            statusEl.textContent = "Now!";
+          }, 1200 + Math.random() * 2300);
+        });
+        box.addEventListener("click", function () {
+          if (waiting) {
+            resetBox("Too soon! Click Start and wait for green.");
+            return;
+          }
+          if (!readyAt) return;
+          var ms = Date.now() - readyAt;
+          resultEl.textContent = "Your reaction time: " + ms + " ms";
+          resetBox("Click Start to try again.");
+          readyAt = 0;
+        });
+        resetBox();
+      })();
+
+      // Playground tools: Pomodoro focus timer
+      (function () {
+        var timeEl = document.getElementById("pomodoroTime");
+        var toggleBtn = document.getElementById("pomodoroToggleBtn");
+        var resetBtn = document.getElementById("pomodoroResetBtn");
+        var statusEl = document.getElementById("pomodoroStatus");
+        var resultEl = document.getElementById("pomodoroResult");
+        var modeBtns = document.querySelectorAll(".pomodoro-mode");
+        if (!timeEl || !toggleBtn || !resetBtn) return;
+        var minutes = 25, remaining = minutes * 60, timer = null;
+        function fmt(sec) {
+          var m = Math.floor(sec / 60), s = sec % 60;
+          return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        }
+        function render() { timeEl.textContent = fmt(remaining); }
+        function stopTimer() {
+          if (timer) { clearInterval(timer); timer = null; }
+          toggleBtn.textContent = "Start";
+        }
+        function beep() {
+          try {
+            var Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            var ctx = new Ctx();
+            var osc = ctx.createOscillator();
+            osc.frequency.value = 880;
+            osc.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.25);
+          } catch (e) {}
+        }
+        modeBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            stopTimer();
+            minutes = parseInt(btn.getAttribute("data-minutes"), 10) || 25;
+            remaining = minutes * 60;
+            resultEl.textContent = "";
+            modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+            statusEl.textContent = minutes + "-minute focus session ready. Press Start.";
+            render();
+          });
+        });
+        toggleBtn.addEventListener("click", function () {
+          if (timer) {
+            stopTimer();
+            statusEl.textContent = "Paused. Press Start to resume.";
+            return;
+          }
+          if (remaining <= 0) remaining = minutes * 60;
+          resultEl.textContent = "";
+          toggleBtn.textContent = "Pause";
+          statusEl.textContent = "Focusing\u2026";
+          timer = setInterval(function () {
+            remaining--;
+            render();
+            if (remaining <= 0) {
+              stopTimer();
+              resultEl.textContent = "Time up \u2014 take a break!";
+              statusEl.textContent = "Session complete. Pick a duration and Start again.";
+              beep();
+            }
+          }, 1000);
+        });
+        resetBtn.addEventListener("click", function () {
+          stopTimer();
+          remaining = minutes * 60;
+          resultEl.textContent = "";
+          statusEl.textContent = minutes + "-minute focus session ready. Press Start.";
+          render();
+        });
+        render();
+      })();
+
       var snakeCanvas = document.getElementById("snakeCanvas");
       var snakeStatus = document.getElementById("snakeStatus");
       var snakeStartBtn = document.getElementById("snakeStartBtn");
@@ -5303,7 +5837,7 @@ console.log(2 + 3);</textarea>
               x.fillStyle = "#c9a227"; x.font = "27px Georgia, serif";
               x.fillText("Python · C/C++ · JavaScript · Java", 500, 445);
               x.fillStyle = "#b8b0a1"; x.font = "24px Georgia, serif";
-              x.fillText("Goal: Become an AI engineer", 500, 495);
+              x.fillText("Aspiring AI engineer", 500, 495);
               var a = document.createElement("a");
               a.href = c.toDataURL("image/png");
               a.download = "Utkarsh-share-card.png";
@@ -5418,6 +5952,7 @@ console.log(2 + 3);</textarea>
           }
           saveBookmarks(saved);
           renderBookmarks();
+          if (typeof applyProjectFilter === "function") applyProjectFilter();
         });
       });
       renderBookmarks();
@@ -5470,32 +6005,8 @@ console.log(2 + 3);</textarea>
         });
       }
 
-      // Har section me Copy link + Print section buttons
-      document.querySelectorAll("section.block").forEach(function (section) {
-        var head = section.querySelector(".section-head");
-        var id = section.id;
-        if (!head || !id) return;
-        var copyBtn = document.createElement("button");
-        copyBtn.type = "button";
-        copyBtn.className = "head-action-btn";
-        copyBtn.textContent = "Copy link";
-        copyBtn.setAttribute("aria-label", "Copy link to " + id);
-        copyBtn.addEventListener("click", function () {
-          copyText(window.location.href.split("#")[0] + "#" + id, "Link copied.");
-        });
-        head.appendChild(copyBtn);
-        var printBtn = document.createElement("button");
-        printBtn.type = "button";
-        printBtn.className = "head-action-btn";
-        printBtn.textContent = "Print section";
-        printBtn.setAttribute("aria-label", "Print only this section");
-        printBtn.addEventListener("click", function () {
-          document.body.classList.add("printing-section");
-          section.classList.add("print-target");
-          window.print();
-        });
-        head.appendChild(printBtn);
-      });
+      // Copy-link / print actions consolidated into the single page-level
+      // "Quick actions" toolbar in the top navigation (see header).
       window.addEventListener("afterprint", function () {
         document.body.classList.remove("printing-section");
         document.querySelectorAll(".print-target").forEach(function (el) { el.classList.remove("print-target"); });
@@ -5566,6 +6077,12 @@ console.log(2 + 3);</textarea>
       } else {
         document.querySelectorAll(".reveal").forEach(function (el) {
           el.classList.add("visible");
+        });
+      }
+      // PWA: service worker register karo taaki site install/offline ho sake
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
         });
       }
     })();

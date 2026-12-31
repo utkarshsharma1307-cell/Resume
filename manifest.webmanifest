@@ -1,0 +1,18 @@
+{
+  "name": "Utkarsh — Portfolio",
+  "short_name": "Utkarsh",
+  "description": "Personal portfolio of Utkarsh — B.Tech CSE (AI & ML) student at PP Savani University, Surat.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "website%20photo/utkarsh.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
